@@ -9,6 +9,7 @@ public class GroundEnemy : MonoBehaviour
     [SerializeField] float m_detectRange = 6f;
     [SerializeField] float m_attackRange = 1.3f;
     [SerializeField] bool m_spriteFacesRight = true;
+    [SerializeField] bool m_waitForPlayer = false; // Sadece Boss objesinde iþaretlenecek
     [SerializeField] Transform m_groundCheck;
     [SerializeField] LayerMask m_groundLayer;
 
@@ -40,6 +41,7 @@ public class GroundEnemy : MonoBehaviour
     {
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         if (p != null) { m_player = p.transform; m_playerHealth = p.GetComponent<Health>(); }
+        if (m_waitForPlayer) m_dir = -1; // Boss baþlangýçta sola (oyuncuya) baksýn
         m_health.Hurt += OnHurt;
         m_health.Died += OnDied;
     }
@@ -72,9 +74,17 @@ public class GroundEnemy : MonoBehaviour
         }
         else if (!m_attacking)
         {
-            // Devriye: zemin bitince geri dön
-            if (!hasGroundAhead) m_dir *= -1;
-            Move(m_dir * m_speed * 0.6f);
+            if (m_waitForPlayer)
+            {
+                // Boss modu: oyuncu menzile girene kadar yerinde sabit bekle
+                Move(0f);
+            }
+            else
+            {
+                // Normal düþman devriyesi: zemin bitince geri dön
+                if (!hasGroundAhead) m_dir *= -1;
+                Move(m_dir * m_speed * 0.6f);
+            }
         }
 
         // Yön çevirme (GroundCheck de düþmanla birlikte döner)

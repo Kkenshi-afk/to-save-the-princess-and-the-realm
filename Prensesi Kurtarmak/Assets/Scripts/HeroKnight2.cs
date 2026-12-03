@@ -5,7 +5,6 @@ using System.Collections.Generic;
 
 public class HeroKnight2 : MonoBehaviour
 {
-
     [SerializeField] float m_speed = 4.0f;
     [SerializeField] float m_jumpForce = 7.5f;
     [SerializeField] float m_rollForce = 6.0f;
@@ -39,8 +38,6 @@ public class HeroKnight2 : MonoBehaviour
     private float m_rollDuration = 8.0f / 14.0f;
     private float m_rollCurrentTime;
 
-
-    // Use this for initialization
     void Start()
     {
         m_animator = GetComponent<Animator>();
@@ -56,14 +53,16 @@ public class HeroKnight2 : MonoBehaviour
         {
             // Roll sırasında hasar yok, blokta yarı hasar
             m_health.DamageFilter = d => m_rolling ? 0 : (m_animator.GetBool("IdleBlock") ? d / 2 : d);
-            m_health.Hurt += () => m_animator.SetTrigger("Hurt");
+            m_health.Hurt += OnHurt;
             m_health.Died += OnDeath;
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
+        // Karakter öldüyse hiçbir hareket veya animasyon komutu çalıştırma
+        if (m_health != null && m_health.IsDead) return;
+
         // Increase timer that controls attack combo
         m_timeSinceAttack += Time.deltaTime;
 
@@ -75,14 +74,14 @@ public class HeroKnight2 : MonoBehaviour
         if (m_rollCurrentTime > m_rollDuration)
             m_rolling = false;
 
-        //Check if character just landed on the ground
+        // Check if character just landed on the ground
         if (!m_grounded && m_groundSensor.State())
         {
             m_grounded = true;
             m_animator.SetBool("Grounded", m_grounded);
         }
 
-        //Check if character just started falling
+        // Check if character just started falling
         if (m_grounded && !m_groundSensor.State())
         {
             m_grounded = false;
@@ -123,14 +122,11 @@ public class HeroKnight2 : MonoBehaviour
         }
 
         // -- Handle movement --
-
-        // Swap direction of sprite depending on walk direction
         if (inputX > 0)
         {
             GetComponent<SpriteRenderer>().flipX = false;
             m_facingDirection = 1;
         }
-
         else if (inputX < 0)
         {
             GetComponent<SpriteRenderer>().flipX = true;
@@ -148,58 +144,51 @@ public class HeroKnight2 : MonoBehaviour
             m_body2d.linearVelocity = new Vector2(inputX * speed, m_body2d.linearVelocity.y);
         }
 
-        //Set AirSpeed in animator
+        // Set AirSpeed in animator
         m_animator.SetFloat("AirSpeedY", m_body2d.linearVelocity.y);
 
         // -- Handle Animations --
-        //Wall Slide
+        // Wall Slide
         m_isWallSliding = (m_wallSensorR1.State() && m_wallSensorR2.State()) || (m_wallSensorL1.State() && m_wallSensorL2.State());
         m_animator.SetBool("WallSlide", m_isWallSliding);
 
-        //Death (test tuşu: E)
+        // Death (test tuşu: E)
         if (deathPressed && !m_rolling)
         {
             m_animator.SetBool("noBlood", m_noBlood);
             m_animator.SetTrigger("Death");
         }
-
-        //Hurt (test tuşu: Q)
+        // Hurt (test tuşu: Q)
         else if (hurtPressed && !m_rolling)
+        {
             m_animator.SetTrigger("Hurt");
-
-        //Attack
+        }
+        // Attack
         else if (attackPressed && m_timeSinceAttack > 0.25f && !m_rolling)
         {
             m_currentAttack++;
 
-            // Loop back to one after third attack
             if (m_currentAttack > 3)
                 m_currentAttack = 1;
 
-            // Reset Attack combo if time since last attack is too large
             if (m_timeSinceAttack > 1.0f)
                 m_currentAttack = 1;
 
-            // Call one of three attack animations "Attack1", "Attack2", "Attack3"
             m_animator.SetTrigger("Attack" + m_currentAttack);
-
-            // Reset timer
             m_timeSinceAttack = 0.0f;
 
-            // Hasar ver
             StartCoroutine(DoAttackHit());
         }
-
         // Block
         else if (blockPressed && !m_rolling)
         {
             m_animator.SetTrigger("Block");
             m_animator.SetBool("IdleBlock", true);
         }
-
         else if (blockReleased)
+        {
             m_animator.SetBool("IdleBlock", false);
-
+        }
         // Roll
         else if (rollPressed && !m_rolling && !m_isWallSliding)
         {
@@ -208,9 +197,7 @@ public class HeroKnight2 : MonoBehaviour
             m_animator.SetTrigger("Roll");
             m_body2d.linearVelocity = new Vector2(m_facingDirection * m_rollForce, m_body2d.linearVelocity.y);
         }
-
-
-        //Jump
+        // Jump
         else if (jumpPressed && m_grounded && !m_rolling)
         {
             m_animator.SetTrigger("Jump");
@@ -219,26 +206,21 @@ public class HeroKnight2 : MonoBehaviour
             m_body2d.linearVelocity = new Vector2(m_body2d.linearVelocity.x, m_jumpForce);
             m_groundSensor.Disable(0.2f);
         }
-
-        //Run
+        // Run
         else if (Mathf.Abs(inputX) > Mathf.Epsilon)
         {
-            // Reset timer
             m_delayToIdle = 0.05f;
             m_animator.SetInteger("AnimState", 1);
         }
-
-        //Idle
+        // Idle
         else
         {
-            // Prevents flickering transitions to idle
             m_delayToIdle -= Time.deltaTime;
             if (m_delayToIdle < 0)
                 m_animator.SetInteger("AnimState", 0);
         }
     }
 
-    // Kılıç vuruşu: animasyonun vuruş anına denk gelsin diye kısa gecikme var
     IEnumerator DoAttackHit()
     {
         yield return new WaitForSeconds(m_attackHitDelay);
@@ -258,12 +240,23 @@ public class HeroKnight2 : MonoBehaviour
         return (Vector2)transform.position + new Vector2(m_facingDirection * m_attackOffset.x, m_attackOffset.y);
     }
 
+    void OnHurt()
+    {
+        if (m_health != null && m_health.IsDead) return;
+        m_animator.SetTrigger("Hurt");
+    }
+
     void OnDeath()
     {
+        StopAllCoroutines();
         m_body2d.linearVelocity = Vector2.zero;
+        m_animator.ResetTrigger("Hurt");
+        m_animator.ResetTrigger("Attack1");
+        m_animator.ResetTrigger("Attack2");
+        m_animator.ResetTrigger("Attack3");
         m_animator.SetBool("noBlood", m_noBlood);
         m_animator.SetTrigger("Death");
-        enabled = false;   // kontrol kapanır, ölüm animasyonu oynar
+        enabled = false;
     }
 
     void OnDrawGizmosSelected()
@@ -273,7 +266,6 @@ public class HeroKnight2 : MonoBehaviour
         Gizmos.DrawWireSphere((Vector2)transform.position + off, m_attackRange);
     }
 
-    // Sets an Animator bool only if the parameter exists (avoids warnings if no Crouch parameter is set up)
     void SetBoolIfExists(string paramName, bool value)
     {
         foreach (AnimatorControllerParameter p in m_animator.parameters)
@@ -286,8 +278,6 @@ public class HeroKnight2 : MonoBehaviour
         }
     }
 
-    // Animation Events
-    // Called in slide animation.
     void AE_SlideDust()
     {
         Vector3 spawnPosition;
@@ -299,9 +289,7 @@ public class HeroKnight2 : MonoBehaviour
 
         if (m_slideDust != null)
         {
-            // Set correct arrow spawn position
             GameObject dust = Instantiate(m_slideDust, spawnPosition, gameObject.transform.localRotation) as GameObject;
-            // Turn arrow in correct direction
             dust.transform.localScale = new Vector3(m_facingDirection, 1, 1);
         }
     }
