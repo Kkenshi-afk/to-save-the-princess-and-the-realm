@@ -21,21 +21,23 @@ public class LevelTransition : MonoBehaviour
     {
         m_busy = true;
 
-        // Karakter kontrolünü kilitle
-        HeroKnight hero = player.GetComponent<HeroKnight>();
+        // Karakter kontrolünü kilitle (HeroKnight2 olarak güncellendi)
+        HeroKnight2 hero = player.GetComponent<HeroKnight2>();
         Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
         Animator anim = player.GetComponent<Animator>();
-        hero.enabled = false;
-        rb.linearVelocity = Vector2.zero;
-        anim.SetInteger("AnimState", 0);
+
+        if (hero != null) hero.enabled = false;
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+        if (anim != null) anim.SetInteger("AnimState", 0);
 
         // Ekran kararýr
-        yield return ScreenFader.Instance.FadeOut();
+        if (ScreenFader.Instance != null)
+            yield return ScreenFader.Instance.FadeOut();
 
         // Arka planý ve konumu deðiþtir
-        m_oldBackground.SetActive(false);
-        m_newBackground.SetActive(true);
-        player.transform.position = m_spawnPoint.position;
+        if (m_oldBackground != null) m_oldBackground.SetActive(false);
+        if (m_newBackground != null) m_newBackground.SetActive(true);
+        if (m_spawnPoint != null) player.transform.position = m_spawnPoint.position;
 
         if (m_oldMusic != null) m_oldMusic.Stop();
         if (m_newMusic != null) m_newMusic.Play();
@@ -43,8 +45,10 @@ public class LevelTransition : MonoBehaviour
         yield return new WaitForSeconds(0.3f);
 
         // Ekran açýlýr, kontrol geri gelir
-        yield return ScreenFader.Instance.FadeIn();
-        hero.enabled = true;
+        if (ScreenFader.Instance != null)
+            yield return ScreenFader.Instance.FadeIn();
+
+        if (hero != null) hero.enabled = true;
         m_busy = false;
     }
 }
