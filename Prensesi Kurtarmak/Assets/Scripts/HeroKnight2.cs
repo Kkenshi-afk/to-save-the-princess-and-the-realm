@@ -17,7 +17,10 @@ public class HeroKnight2 : MonoBehaviour
     [SerializeField] float m_attackRange = 0.6f;
     [SerializeField] Vector2 m_attackOffset = new Vector2(0.8f, 0.8f);
     [SerializeField] float m_attackHitDelay = 0.15f;
+    [SerializeField] float m_counterWindowAfterHit = 0.25f;
     [SerializeField] LayerMask m_enemyLayer;
+
+    public static bool IsAttacking { get; private set; }
 
     private Animator m_animator;
     private Rigidbody2D m_body2d;
@@ -37,6 +40,11 @@ public class HeroKnight2 : MonoBehaviour
     private float m_delayToIdle = 0.0f;
     private float m_rollDuration = 8.0f / 14.0f;
     private float m_rollCurrentTime;
+
+    void OnDisable()
+    {
+        IsAttacking = false;
+    }
 
     void Start()
     {
@@ -223,6 +231,7 @@ public class HeroKnight2 : MonoBehaviour
 
     IEnumerator DoAttackHit()
     {
+        IsAttacking = true;
         yield return new WaitForSeconds(m_attackHitDelay);
 
         Vector2 p = AttackPoint();
@@ -233,6 +242,9 @@ public class HeroKnight2 : MonoBehaviour
             if (h != null && h != m_health && alreadyHit.Add(h))
                 h.TakeDamage(m_attackDamage, transform.position);
         }
+
+        yield return new WaitForSeconds(m_counterWindowAfterHit);
+        IsAttacking = false;
     }
 
     Vector2 AttackPoint()
@@ -248,6 +260,7 @@ public class HeroKnight2 : MonoBehaviour
 
     void OnDeath()
     {
+        IsAttacking = false;
         StopAllCoroutines();
         m_body2d.linearVelocity = Vector2.zero;
         m_animator.ResetTrigger("Hurt");
