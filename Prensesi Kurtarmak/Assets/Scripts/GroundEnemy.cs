@@ -8,10 +8,13 @@ public class GroundEnemy : MonoBehaviour
     [SerializeField] float m_speed = 2.5f;
     [SerializeField] float m_patrolDistance = 3f;
     [SerializeField] float m_detectRange = 6f;
-    [SerializeField] float m_attackRange = 1.6f;
+    [SerializeField] float m_detectVerticalTolerance = 4.0f;
+    [SerializeField] float m_attackRange = 2.0f;
     [SerializeField] bool m_spriteFacesRight = true;
     [SerializeField] bool m_waitForPlayer = false;
+    [SerializeField] bool m_stopAtEdgeWhenChasing = false;
     [SerializeField] Transform m_groundCheck;
+    [SerializeField] float m_groundCheckRadius = 0.25f;
     [SerializeField] LayerMask m_groundLayer;
 
     [Header("Saldýrý")]
@@ -20,12 +23,13 @@ public class GroundEnemy : MonoBehaviour
     [SerializeField] float m_attackHitDelay = 0.35f;
     [SerializeField] float m_attackRecoverTime = 0.45f;
     [SerializeField] float m_hitReachBonus = 0.9f;
-    [SerializeField] float m_verticalHitTolerance = 2.2f;
+    [SerializeField] float m_verticalHitTolerance = 4.0f;
     [SerializeField] Vector2 m_playerHitOffset = new Vector2(0f, 0.7f);
 
     Rigidbody2D m_rb;
     Health m_health;
     Animator m_anim;
+    Collider2D m_col;
     Transform m_player;
     Health m_playerHealth;
 
@@ -40,6 +44,10 @@ public class GroundEnemy : MonoBehaviour
         m_rb = GetComponent<Rigidbody2D>();
         m_health = GetComponent<Health>();
         m_anim = GetComponent<Animator>();
+        if (m_anim == null)
+            m_anim = GetComponentInChildren<Animator>();
+
+        m_col = GetComponent<Collider2D>();
 
         if (m_rb != null)
             m_rb.freezeRotation = true;
@@ -88,14 +96,27 @@ public class GroundEnemy : MonoBehaviour
 
     void ResolvePlayerReference()
     {
-        if (m_player != null && m_playerHealth != null) return;
-
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         if (p != null)
         {
             m_player = p.transform;
-            m_playerHealth = p.GetComponent<Health>();
+            m_playerHealth = p.GetComponentInParent<Health>();
+            if (m_playerHealth == null)
+                m_playerHealth = p.GetComponentInChildren<Health>();
         }
+    }
+
+    float GetSelfCenterY()
+    {
+        return m_col != null ? m_col.bounds.center.y : transform.position.y;
+    }
+
+    float GetPlayerCenterY()
+    {
+        if (m_player == null) return transform.position.y;
+        Collider2D pCol = m_player.GetComponent<Collider2D>();
+        if (pCol != null) return pCol.bounds.center.y;
+        return m_player.position.y + m_playerHitOffset.y;
     }
 
     void Update()
@@ -112,24 +133,29 @@ public class GroundEnemy : MonoBehaviour
         }
 
         bool playerAlive = m_player != null && m_playerHealth != null && !m_playerHealth.IsDead;
-        float distX = playerAlive ? Mathf.Abs(m_player.position.x - transform.position.x) : Mathf.Infinity;
-        float distY = playerAlive ? Mathf.Abs(m_player.position.y - transform.position.y) : Mathf.Infinity;
+        float selfY = GetSelfCenterY();
+        float playerY = GetPlayerCenterY();
 
-        bool hasGroundAhead = m_groundCheck == null || Physics2D.OverlapCircle(m_groundCheck.position, 0.2f, m_groundLayer);
+        float distX = playerAlive ? Mathf.Abs(m_player.position.x - transform.position.x) : Mathf.Infinity;
+        float distY = playerAlive ? Mathf.Abs(playerY - selfY) : Mathf.Infinity;
+
+        bool hasGroundAhead = m_groundCheck == null || m_groundLayer.value == 0 ||
+                              Physics2D.OverlapCircle(m_groundCheck.position, m_groundCheckRadius, m_groundLayer);
 
         if (!m_attacking)
         {
-            if (playerAlive && distX <= m_attackRange && distY < m_verticalHitTolerance)
+            if (playerAlive && distX <= m_attackRange && distY <= m_verticalHitTolerance)
             {
                 m_dir = (m_player.position.x >= transform.position.x) ? 1 : -1;
                 Move(0f);
                 if (Time.time >= m_nextAttack)
                     m_attackRoutine = StartCoroutine(Attack());
             }
-            else if (playerAlive && distX <= m_detectRange && distY < 2.5f)
+            else if (playerAlive && distX <= m_detectRange && distY <= m_detectVerticalTolerance)
             {
                 m_dir = (m_player.position.x >= transform.position.x) ? 1 : -1;
-                Move(hasGroundAhead ? m_dir * m_speed : 0f);
+                bool canMove = !m_stopAtEdgeWhenChasing || hasGroundAhead;
+                Move(canMove ? m_dir * m_speed : 0f);
             }
             else if (m_waitForPlayer)
             {
@@ -140,7 +166,7 @@ public class GroundEnemy : MonoBehaviour
                 float offsetFromStart = transform.position.x - m_startX;
                 if (offsetFromStart >= m_patrolDistance) m_dir = -1;
                 else if (offsetFromStart <= -m_patrolDistance) m_dir = 1;
-                else if (!hasGroundAhead) m_dir *= -1;
+                else if (m_groundCheck != null && m_groundLayer.value != 0 && !hasGroundAhead) m_dir *= -1;
 
                 Move(m_dir * m_speed * 0.6f);
             }
@@ -159,15 +185,24 @@ public class GroundEnemy : MonoBehaviour
 
     void Move(float vx)
     {
-        m_rb.linearVelocity = new Vector2(vx, m_rb.linearVelocity.y);
-        SetBoolIfExists("Run", Mathf.Abs(vx) > 0.05f);
+        if (m_rb != null)
+            m_rb.linearVelocity = new Vector2(vx, m_rb.linearVelocity.y);
+
+        bool running = Mathf.Abs(vx) > 0.05f;
+        SetBoolIfExists("isRunning", running);
+        SetBoolIfExists("Run", running);
+        SetFloatIfExists("Speed", Mathf.Abs(vx));
     }
 
     IEnumerator Attack()
     {
         m_attacking = true;
-        m_rb.linearVelocity = new Vector2(0f, m_rb.linearVelocity.y);
+        if (m_rb != null)
+            m_rb.linearVelocity = new Vector2(0f, m_rb.linearVelocity.y);
+
+        SetBoolIfExists("isRunning", false);
         SetBoolIfExists("Run", false);
+        SetFloatIfExists("Speed", 0f);
         m_nextAttack = Time.time + m_attackCooldown;
         SetTriggerIfExists("Attack1");
 
@@ -178,9 +213,8 @@ public class GroundEnemy : MonoBehaviour
 
         if (m_health != null && !m_health.IsDead && m_playerHealth != null && !m_playerHealth.IsDead && m_player != null)
         {
-            Vector2 playerCenter = (Vector2)m_player.position + m_playerHitOffset;
-            float dx = Mathf.Abs(playerCenter.x - transform.position.x);
-            float dy = Mathf.Abs(playerCenter.y - transform.position.y);
+            float dx = Mathf.Abs((m_player.position.x + m_playerHitOffset.x) - transform.position.x);
+            float dy = Mathf.Abs(GetPlayerCenterY() - GetSelfCenterY());
 
             if (dx <= m_attackRange + m_hitReachBonus && dy <= m_verticalHitTolerance)
             {
@@ -200,7 +234,8 @@ public class GroundEnemy : MonoBehaviour
         m_stunTimer = 0.25f;
         float awayX = (m_health != null) ? Mathf.Sign(transform.position.x - m_health.LastHitFrom.x) : -m_dir;
         if (Mathf.Approximately(awayX, 0f)) awayX = -m_dir;
-        m_rb.linearVelocity = new Vector2(awayX * 1.5f, m_rb.linearVelocity.y);
+        if (m_rb != null)
+            m_rb.linearVelocity = new Vector2(awayX * 1.5f, m_rb.linearVelocity.y);
         SetTriggerIfExists("Hurt");
     }
 
@@ -216,11 +251,12 @@ public class GroundEnemy : MonoBehaviour
             m_rb.simulated = false;
         }
 
-        Collider2D col = GetComponent<Collider2D>();
-        if (col != null)
-            col.enabled = false;
+        if (m_col != null)
+            m_col.enabled = false;
 
+        SetBoolIfExists("isRunning", false);
         SetBoolIfExists("Run", false);
+        SetFloatIfExists("Speed", 0f);
         SetTriggerIfExists("Death");
 
         Destroy(gameObject, 2f);
@@ -244,6 +280,19 @@ public class GroundEnemy : MonoBehaviour
             if (p.name == paramName && p.type == AnimatorControllerParameterType.Bool)
             {
                 m_anim.SetBool(paramName, value);
+                return;
+            }
+        }
+    }
+
+    void SetFloatIfExists(string paramName, float value)
+    {
+        if (m_anim == null) return;
+        foreach (AnimatorControllerParameter p in m_anim.parameters)
+        {
+            if (p.name == paramName && p.type == AnimatorControllerParameterType.Float)
+            {
+                m_anim.SetFloat(paramName, value);
                 return;
             }
         }
@@ -276,7 +325,7 @@ public class GroundEnemy : MonoBehaviour
         if (m_groundCheck != null)
         {
             Gizmos.color = Color.green;
-            Gizmos.DrawWireSphere(m_groundCheck.position, 0.2f);
+            Gizmos.DrawWireSphere(m_groundCheck.position, m_groundCheckRadius);
         }
     }
 }
