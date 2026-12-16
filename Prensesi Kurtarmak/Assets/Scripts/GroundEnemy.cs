@@ -19,10 +19,12 @@ public class GroundEnemy : MonoBehaviour
 
     [Header("Saldýrý")]
     [SerializeField] int m_damage = 15;
+    [SerializeField] float m_attack2DamageMultiplier = 1.25f;
     [SerializeField] float m_attackCooldown = 1.5f;
     [SerializeField] float m_attackHitDelay = 0.35f;
     [SerializeField] float m_attackRecoverTime = 0.45f;
     [SerializeField] float m_hitReachBonus = 0.9f;
+    [SerializeField] float m_attack2ReachBonus = 1.2f;
     [SerializeField] float m_verticalHitTolerance = 4.0f;
     [SerializeField] Vector2 m_playerHitOffset = new Vector2(0f, 0.7f);
 
@@ -34,6 +36,7 @@ public class GroundEnemy : MonoBehaviour
     Health m_playerHealth;
 
     int m_dir = 1;
+    int m_attackIndex = 0;
     float m_startX;
     float m_nextAttack, m_stunTimer;
     bool m_attacking;
@@ -204,7 +207,12 @@ public class GroundEnemy : MonoBehaviour
         SetBoolIfExists("Run", false);
         SetFloatIfExists("Speed", 0f);
         m_nextAttack = Time.time + m_attackCooldown;
-        SetTriggerIfExists("Attack1");
+
+        bool useAttack2 = HasTriggerParam("Attack2") && (m_attackIndex % 2 == 1);
+        string triggerName = useAttack2 ? "Attack2" : "Attack1";
+        m_attackIndex++;
+
+        SetTriggerIfExists(triggerName);
 
         yield return new WaitForSeconds(m_attackHitDelay);
 
@@ -216,9 +224,14 @@ public class GroundEnemy : MonoBehaviour
             float dx = Mathf.Abs((m_player.position.x + m_playerHitOffset.x) - transform.position.x);
             float dy = Mathf.Abs(GetPlayerCenterY() - GetSelfCenterY());
 
-            if (dx <= m_attackRange + m_hitReachBonus && dy <= m_verticalHitTolerance)
+            float reachBonus = useAttack2 ? m_attack2ReachBonus : m_hitReachBonus;
+            int appliedDamage = useAttack2
+                ? Mathf.RoundToInt(m_damage * m_attack2DamageMultiplier)
+                : m_damage;
+
+            if (dx <= m_attackRange + reachBonus && dy <= m_verticalHitTolerance)
             {
-                m_playerHealth.TakeDamage(m_damage, transform.position);
+                m_playerHealth.TakeDamage(appliedDamage, transform.position);
             }
         }
 
@@ -270,6 +283,17 @@ public class GroundEnemy : MonoBehaviour
             StopCoroutine(m_attackRoutine);
             m_attackRoutine = null;
         }
+    }
+
+    bool HasTriggerParam(string triggerName)
+    {
+        if (m_anim == null) return false;
+        foreach (AnimatorControllerParameter p in m_anim.parameters)
+        {
+            if (p.name == triggerName && p.type == AnimatorControllerParameterType.Trigger)
+                return true;
+        }
+        return false;
     }
 
     void SetBoolIfExists(string paramName, bool value)
