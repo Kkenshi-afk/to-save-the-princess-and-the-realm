@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 548416c25a830864bba460e3fd500b7c, type: 3}
+  m_Name: Scroll_07_Kibir
+  m_EditorClassIdentifier: Assembly-CSharp::LoreScrollData
+  scrollId: "sin_07_k\u0131skan\xE7l\u0131k"
+  sinOrder: 7
+  title: "7. Katman \u2014 Kendinden Ka\xE7mak"
+  subtitle: "Yedinci M\xFCh\xFCr"
+  loreText: "Kendi mezar\u0131na bu kadar kibirle gelmek neyin nesi? Sen alt\u0131 \u015Feytandan bile daha k\xF6t\xFCs\xFCn; kibrin ta kendisisin. Kibrin g\xF6z\xFCn\xFC o kadar k\xF6r etmi\u015F ki senden b\xFCy\xFCk da\u011Flar oldu\u011Funu unuttun, asker. Senden b\xFCy\xFCk vicdanlar oldu\u011Funu akl\u0131ndan sildin; ge\xE7ti\u011Fin yollardaki her \u015Feyden \xFCst\xFCn sand\u0131n kendini. Herkes sana y\xFCz \xE7evirdi\u011Finde kendi ihti\u015Fam\u0131na ve g\xFCc\xFCne g\xFCvenebilecek misin, asker? \u0130nsan oldu\u011Funu unutup kendini tanr\u0131 yaparken hi\xE7 utanmad\u0131n m\u0131? \u015Eimdi bile kendi mezar\u0131n\u0131n ba\u015F\u0131nda bana \xFCstten bakmaya \xE7al\u0131\u015F\u0131yorsun. Kendi g\xF6z\xFCnde tanr\u0131ya d\xF6n\xFC\u015F\xFCrken asl\u0131nda ne kadar k\xFC\xE7\xFCld\xFC\u011F\xFCn\xFC, zay\u0131flad\u0131\u011F\u0131n\u0131 g\xF6rmedin mi, asker? Sen g\xFCnahlar\u0131 yenmedin; g\xFCnah oldun, asker."
+  portraitOrSeal: {fileID: 0}

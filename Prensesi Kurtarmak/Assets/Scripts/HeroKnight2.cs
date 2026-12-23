@@ -46,6 +46,16 @@ public class HeroKnight2 : MonoBehaviour
         IsAttacking = false;
     }
 
+    void OnDestroy()
+    {
+        if (m_health != null)
+        {
+            m_health.Hurt -= OnHurt;
+            m_health.Died -= OnDeath;
+            m_health.Revived -= OnRevive;
+        }
+    }
+
     void Start()
     {
         m_animator = GetComponent<Animator>();
@@ -63,6 +73,7 @@ public class HeroKnight2 : MonoBehaviour
             m_health.DamageFilter = d => m_rolling ? 0 : (m_animator.GetBool("IdleBlock") ? d / 2 : d);
             m_health.Hurt += OnHurt;
             m_health.Died += OnDeath;
+            m_health.Revived += OnRevive;
         }
     }
 
@@ -262,7 +273,11 @@ public class HeroKnight2 : MonoBehaviour
     {
         IsAttacking = false;
         StopAllCoroutines();
-        m_body2d.linearVelocity = Vector2.zero;
+        if (m_body2d != null)
+        {
+            m_body2d.linearVelocity = Vector2.zero;
+            m_body2d.angularVelocity = 0f;
+        }
         m_animator.ResetTrigger("Hurt");
         m_animator.ResetTrigger("Attack1");
         m_animator.ResetTrigger("Attack2");
@@ -270,6 +285,50 @@ public class HeroKnight2 : MonoBehaviour
         m_animator.SetBool("noBlood", m_noBlood);
         m_animator.SetTrigger("Death");
         enabled = false;
+    }
+
+    void OnRevive()
+    {
+        enabled = true;
+
+        IsAttacking = false;
+        m_rolling = false;
+        m_crouching = false;
+        m_isWallSliding = false;
+        m_rollCurrentTime = 0f;
+        m_currentAttack = 0;
+        m_timeSinceAttack = 1.0f;
+        m_delayToIdle = 0f;
+
+        if (m_body2d != null)
+        {
+            m_body2d.simulated = true;
+            m_body2d.linearVelocity = Vector2.zero;
+            m_body2d.angularVelocity = 0f;
+        }
+
+        if (m_groundSensor != null)
+        {
+            m_grounded = m_groundSensor.State();
+            m_animator.SetBool("Grounded", m_grounded);
+        }
+
+        if (m_animator != null)
+        {
+            m_animator.ResetTrigger("Death");
+            m_animator.ResetTrigger("Hurt");
+            m_animator.ResetTrigger("Jump");
+            m_animator.ResetTrigger("Roll");
+            m_animator.ResetTrigger("Attack1");
+            m_animator.ResetTrigger("Attack2");
+            m_animator.ResetTrigger("Attack3");
+            m_animator.SetBool("IdleBlock", false);
+            m_animator.SetBool("WallSlide", false);
+            SetBoolIfExists("Crouch", false);
+            m_animator.SetInteger("AnimState", 0);
+            m_animator.SetFloat("AirSpeedY", 0f);
+            m_animator.Play("Idle", 0, 0f);
+        }
     }
 
     void OnDrawGizmosSelected()

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 548416c25a830864bba460e3fd500b7c, type: 3}
+  m_Name: "Scroll_04_K\u0131skan\xE7l\u0131k"
+  m_EditorClassIdentifier: Assembly-CSharp::LoreScrollData
+  scrollId: "sin_04_k\u0131skan\xE7l\u0131k"
+  sinOrder: 4
+  title: "4. Katman \u2014 K\u0131skand\u0131\u011F\u0131m \u0130\xE7in"
+  subtitle: "D\xF6rd\xFCnc\xFC M\xFCh\xFCr"
+  loreText: "Yedi g\xFCnah\u0131n en ac\u0131mas\u0131z\u0131 hasetti. \u0130nsanl\u0131\u011Fa sahip oldu\u011Fu g\xFCzellikleri unutturdu, sahip olmad\u0131klar\u0131n\u0131 g\xFCn y\xFCz\xFCne \xE7\u0131kard\u0131. O g\xFCzelliklerin ellerinden kopar\u0131ld\u0131\u011F\u0131n\u0131 f\u0131s\u0131ldad\u0131; ba\u015Fkalar\u0131n\u0131n yolundan \xE7i\xE7ek \xE7almay\u0131, pencerelerini k\u0131rmay\u0131, \xF6nlerini kesmeyi \xF6\u011Fretti. S\xF6yle \u015Fimdi, asker: onun \xE7i\xE7ekleri senin yolundaki eksikleri mi tamamlayacak? Ba\u015Fkas\u0131n\u0131n \u0131\u015F\u0131\u011F\u0131 senin de yolunu ayd\u0131nlat\u0131r m\u0131 san\u0131yorsun? Ba\u015Fkalar\u0131n\u0131n yollar\u0131 seni kendi yolundan \xE7\u0131kar\u0131yor. \"Peki sen, ba\u015Fkalar\u0131ndan \xE7ald\u0131klar\u0131nla in\u015Fa etti\u011Fin hapishanende ger\xE7ekten mutlu musun, asker?\""
+  portraitOrSeal: {fileID: 0}

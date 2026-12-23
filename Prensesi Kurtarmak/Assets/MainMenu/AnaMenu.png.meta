@@ -1,0 +1,189 @@
+fileFormatVersion: 2
+guid: ff6b6d19a44b7db4d883b82292562f73
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6301809173387826949
+    second: AnaMenu_0
+  - first:
+      213: 9083157508538248337
+    second: AnaMenu_1
+  - first:
+      213: 2328105004258187904
+    second: AnaMenu_2
+  - first:
+      213: -9160843824749346551
+    second: AnaMenu_3
+  - first:
+      213: 80802090455259172
+    second: AnaMenu_4
+  - first:
+      213: 7313903087409157558
+    second: AnaMenu_5
+  - first:
+      213: -993256632642973388
+    second: AnaMenu_6
+  - first:
+      213: -3602682742503757419
+    second: AnaMenu_7
+  - first:
+      213: 5128342454210907996
+    second: AnaMenu_8
+  - first:
+      213: -1874422673136483722
+    second: AnaMenu_9
+  - first:
+      213: 1678413470837917874
+    second: AnaMenu_10
+  - first:
+      213: 5619472355231910340
+    second: AnaMenu_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AnaMenu_0
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 380
+        width: 1588
+        height: 747
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50754160e06847750800000000000000
+      internalID: 6301809173387826949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 019d5b24958811c4b8128b598c95f096
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AnaMenu_0: 6301809173387826949
+      AnaMenu_1: 9083157508538248337
+      AnaMenu_10: 1678413470837917874
+      AnaMenu_11: 5619472355231910340
+      AnaMenu_2: 2328105004258187904
+      AnaMenu_3: -9160843824749346551
+      AnaMenu_4: 80802090455259172
+      AnaMenu_5: 7313903087409157558
+      AnaMenu_6: -993256632642973388
+      AnaMenu_7: -3602682742503757419
+      AnaMenu_8: 5128342454210907996
+      AnaMenu_9: -1874422673136483722
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

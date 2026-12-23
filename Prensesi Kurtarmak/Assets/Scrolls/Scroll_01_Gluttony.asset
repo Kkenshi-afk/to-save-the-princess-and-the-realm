@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 548416c25a830864bba460e3fd500b7c, type: 3}
+  m_Name: Scroll_01_Gluttony
+  m_EditorClassIdentifier: Assembly-CSharp::LoreScrollData
+  scrollId: "Scroll_01_A\xE7g\xF6zl\xFCl\xFCk"
+  sinOrder: 1
+  title: "I. Katman \u2014 A\xE7g\xF6zl\xFCl\xFC\u011F\xFCn Esareti"
+  subtitle: 
+  loreText: "Bir mele\u011Fin k\xF6t\xFCl\xFC\u011Fe b\xFCr\xFCnmesi ile yedi \u015Feytan yaratt\u0131.\nBu \u015Feytanlardan a\xE7g\xF6zl\xFCl\xFCk halk\u0131 bitmek bilmeyen arzusuyla k\xF6t\xFCle\u015Ftirdi.\nYitmi\u015F melek geceyi ebedi bir karanl\u0131\u011Fa \xE7evirdi evrenin kaderini, so\u011Fuk eller ile dipsiz bir kuyuya atm\u0131\u015Fcas\u0131na soldurdu.Renkleri g\xF6remiyoruz. \nKa\xE7 insan\u0131n hakk\u0131n\u0131 g\xF6ky\xFCz\xFCn\xFC ve renklerini \xE7ald\u0131n asker?\nYere g\xF6\u011Fe sahip olma u\u011Fruna kendinden geriye bir \u015Feyi b\u0131rakmay\u0131 unuttun \nSenin hayat\u0131n\u0131n anlam\u0131 bu mu asker?\n"
+  portraitOrSeal: {fileID: 21300000, guid: 0a4558b28d5ef474dab5b46a9b243dd3, type: 3}

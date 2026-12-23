@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 548416c25a830864bba460e3fd500b7c, type: 3}
+  m_Name: "Scroll_03_\u015Eehvet"
+  m_EditorClassIdentifier: Assembly-CSharp::LoreScrollData
+  scrollId: "Scroll_04_\u015Eehvet"
+  sinOrder: 3
+  title: "3. Katman \u2014 \u015Eehvetin Pen\xE7esinde"
+  subtitle: "\xDC\xE7\xFCnc\xFC M\xFCh\xFCr"
+  loreText: "Yedi g\xFCnah\u0131n en tatl\u0131 yalan\u0131 \u015Fehvetti. \u0130nsano\u011Fluna dokunman\u0131n ad\u0131n\u0131 sevgi, sahip olman\u0131n ad\u0131n\u0131 aidiyet diye f\u0131s\u0131ldad\u0131; ruhun a\xE7l\u0131\u011F\u0131n\u0131 tenin g\xFCr\xFClt\xFCs\xFCyle susturdu. G\xF6zleri derinli\u011Fe de\u011Fil y\xFCzeye \xE7evirdi, kalbi beklemekten yordu, sabr\u0131 bir zay\u0131fl\u0131k gibi g\xF6sterdi. Bir anl\u0131k ate\u015F i\xE7in \xF6m\xFCrl\xFCk ba\u011Flar\u0131 yakt\u0131; geride kalan k\xFClleri bile \"hat\u0131ra\" diye saklatt\u0131.\n\nS\xF6yle \u015Fimdi, asker: bir g\xF6lgeyi kucaklamak i\xE7in ka\xE7 ger\xE7ek insan\u0131 ellerinden b\u0131rakt\u0131n? Ba\u015Fkas\u0131n\u0131n nefesini kendi eksikli\u011Fine yamarken hi\xE7 durup bakt\u0131n m\u0131, avu\xE7lar\u0131nda kalan\u0131n asl\u0131nda sadece bo\u015Fluk oldu\u011Funa? Kendi i\xE7inde kopan f\u0131rt\u0131nay\u0131 dindiremedi\u011Fin o gecelerde, arzunun seni bir kral m\u0131 yapt\u0131\u011F\u0131na inan\u0131yorsun, yoksa sadece kendi a\xE7l\u0131\u011F\u0131n\u0131n esiri oldu\u011Funa m\u0131?"
+  portraitOrSeal: {fileID: 0}

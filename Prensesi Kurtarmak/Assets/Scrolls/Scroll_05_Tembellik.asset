@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 548416c25a830864bba460e3fd500b7c, type: 3}
+  m_Name: Scroll_05_Tembellik
+  m_EditorClassIdentifier: Assembly-CSharp::LoreScrollData
+  scrollId: sin_05_tembellik
+  sinOrder: 5
+  title: "5. Katman \u2014 Tembelli\u011Fin Tatl\u0131 Uykusu"
+  subtitle: "Be\u015Finci M\xFCh\xFCr"
+  loreText: "Bir melek yedi g\xFCnah\u0131 do\u011Furdu. Tembellik insano\u011Fluna zaman\u0131n de\u011Fersizli\u011Fini a\u015F\u0131lad\u0131; zihinlere bahane, kalplere ve a\u015Fklara vazge\xE7i\u015F verdi. \u0130nsanlara yar\u0131nlar verdi. Yar\u0131nlar d\xFCn oldu ama insano\u011Flu ne bug\xFCn\xFC ne yar\u0131n\u0131 ne de d\xFCn\xFC ya\u015Fayabildi. Oysa g\xFCn gelecekti, o yar\u0131nlar insano\u011Flu i\xE7in gelmeyecekti. \xD6l\xFCml\xFCyd\xFC insano\u011Flu, \xF6l\xFCms\xFCz sand\u0131 kendini. T\xFCm olas\u0131l\u0131klar\u0131 ve hayalleri uykuya hapsetti, g\xFCn y\xFCz\xFCne \xE7\u0131karmad\u0131. Olas\u0131l\u0131klar imk\xE2ns\u0131zl\u0131\u011Fa, hayaller pi\u015Fmanl\u0131\u011Fa d\xF6n\xFC\u015Ft\xFC. O yar\u0131nlara ula\u015Famayaca\u011F\u0131n zamanlar gelecek, asker; peki \u015Fimdi s\xF6yle, asker: bu yolculu\u011Fa ara vermek i\xE7in kendine sundu\u011Fun bahanelerden utand\u0131n m\u0131?"
+  portraitOrSeal: {fileID: 0}
