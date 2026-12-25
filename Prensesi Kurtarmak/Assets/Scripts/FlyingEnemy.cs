@@ -18,37 +18,70 @@ public class FlyingEnemy : MonoBehaviour
     [SerializeField] float m_attackHitDelay = 0.35f;
     [SerializeField] Vector2 m_aimOffset = new Vector2(0f, 0.8f); // oyuncunun gövdesi
 
+    [Header("Kibir XP")]
+    [SerializeField] float m_prideXp = 15f;
+
     Rigidbody2D m_rb;
     Health m_health;
     Animator m_anim;
     SpriteRenderer m_sr;
+    EnemyPrideGrant m_prideGrant;
     Transform m_player;
     Health m_playerHealth;
     Vector2 m_startPos;
     float m_nextAttack, m_stunTimer;
     int m_dir = 1;
     bool m_attacking;
+    bool m_prideGranted;
+    Coroutine m_attackRoutine;
 
     void Awake()
     {
         m_rb = GetComponent<Rigidbody2D>();
         m_health = GetComponent<Health>();
+        m_prideGrant = GetComponent<EnemyPrideGrant>();
         m_anim = GetComponent<Animator>();
         m_sr = GetComponent<SpriteRenderer>();
+    }
+
+    void OnEnable()
+    {
+        m_prideGranted = false;
+        if (m_health != null)
+        {
+            m_health.Hurt -= OnHurt;
+            m_health.Died -= OnDied;
+            m_health.Hurt += OnHurt;
+            m_health.Died += OnDied;
+        }
+    }
+
+    void OnDisable()
+    {
+        if (m_health != null)
+        {
+            m_health.Hurt -= OnHurt;
+            m_health.Died -= OnDied;
+        }
+        StopAttackRoutine();
     }
 
     void Start()
     {
         m_startPos = transform.position;
         GameObject p = GameObject.FindGameObjectWithTag("Player");
-        if (p != null) { m_player = p.transform; m_playerHealth = p.GetComponent<Health>(); }
-        m_health.Hurt += OnHurt;
-        m_health.Died += OnDied;
+        if (p != null)
+        {
+            m_player = p.transform;
+            m_playerHealth = p.GetComponentInParent<Health>();
+            if (m_playerHealth == null)
+                m_playerHealth = p.GetComponentInChildren<Health>();
+        }
     }
 
     void Update()
     {
-        if (m_health.IsDead) return;
+        if (m_health == null || m_health.IsDead) return;
         if (m_stunTimer > 0f) { m_stunTimer -= Time.deltaTime; return; }
 
         bool playerAlive = m_player != null && m_playerHealth != null && !m_playerHealth.IsDead;
@@ -62,7 +95,8 @@ public class FlyingEnemy : MonoBehaviour
         {
             // Saldırı mesafesi: dur ve vur
             m_dir = toTarget.x >= 0 ? 1 : -1;
-            if (!m_attacking && Time.time >= m_nextAttack) StartCoroutine(Attack());
+            if (!m_attacking && Time.time >= m_nextAttack)
+                m_attackRoutine = StartCoroutine(Attack());
         }
         else if (playerAlive && dist <= m_detectRange)
         {
@@ -95,7 +129,7 @@ public class FlyingEnemy : MonoBehaviour
         yield return new WaitForSeconds(m_attackHitDelay);
 
         // Vuruş anında oyuncu hâlâ yakındaysa hasar ver
-        if (m_playerHealth != null && !m_playerHealth.IsDead)
+        if (m_player != null && m_playerHealth != null && !m_playerHealth.IsDead)
         {
             float d = Vector2.Distance(transform.position, (Vector2)m_player.position + m_aimOffset);
             if (d <= m_attackRange + 0.4f)
@@ -104,11 +138,12 @@ public class FlyingEnemy : MonoBehaviour
 
         yield return new WaitForSeconds(0.4f);
         m_attacking = false;
+        m_attackRoutine = null;
     }
 
     void OnHurt()
     {
-        StopAllCoroutines();
+        StopAttackRoutine();
         m_attacking = false;
         m_stunTimer = 0.35f;
         Vector2 away = ((Vector2)transform.position - m_health.LastHitFrom).normalized;
@@ -118,12 +153,34 @@ public class FlyingEnemy : MonoBehaviour
 
     void OnDied()
     {
-        StopAllCoroutines();
+        GrantPrideOnce();
+        StopAttackRoutine();
         m_attacking = false;
         m_rb.linearVelocity = Vector2.zero;
         m_rb.gravityScale = 2f;                 // ölünce yere düşer
         SetTrigger("Death");
         Destroy(gameObject, 2f);
+        enabled = false;
+    }
+
+    void GrantPrideOnce()
+    {
+        if (m_prideGranted) return;
+        m_prideGranted = true;
+
+        if (m_prideGrant != null)
+            m_prideGrant.GrantPride();
+        else
+            PrideMeter.Instance?.AddPrideXp(m_prideXp);
+    }
+
+    void StopAttackRoutine()
+    {
+        if (m_attackRoutine != null)
+        {
+            StopCoroutine(m_attackRoutine);
+            m_attackRoutine = null;
+        }
     }
 
     void SetTrigger(string n)

@@ -28,10 +28,17 @@ public class GroundEnemy : MonoBehaviour
     [SerializeField] float m_verticalHitTolerance = 4.0f;
     [SerializeField] Vector2 m_playerHitOffset = new Vector2(0f, 0.7f);
 
+    [Header("Kibir XP")]
+    [SerializeField] bool m_isBoss = false;
+    [SerializeField] float m_prideXp = 20f;
+    [SerializeField] float m_bossPrideXp = 30f;
+    [SerializeField] bool m_logMissingPrideMeterOnce = false;
+
     Rigidbody2D m_rb;
     Health m_health;
     Animator m_anim;
     Collider2D m_col;
+    EnemyPrideGrant m_prideGrant;
     Transform m_player;
     Health m_playerHealth;
 
@@ -40,12 +47,15 @@ public class GroundEnemy : MonoBehaviour
     float m_startX;
     float m_nextAttack, m_stunTimer;
     bool m_attacking;
+    bool m_prideGranted;
+    static bool s_loggedMissingPrideMeter;
     Coroutine m_attackRoutine;
 
     void Awake()
     {
         m_rb = GetComponent<Rigidbody2D>();
         m_health = GetComponent<Health>();
+        m_prideGrant = GetComponent<EnemyPrideGrant>();
         m_anim = GetComponent<Animator>();
         if (m_anim == null)
             m_anim = GetComponentInChildren<Animator>();
@@ -65,6 +75,7 @@ public class GroundEnemy : MonoBehaviour
     {
         m_startX = transform.position.x;
         m_attacking = false;
+        m_prideGranted = false;
         m_stunTimer = 0f;
 
         if (m_health != null)
@@ -254,6 +265,7 @@ public class GroundEnemy : MonoBehaviour
 
     void OnDied()
     {
+        GrantPrideOnce();
         StopAttackRoutine();
         m_attacking = false;
         m_stunTimer = 0f;
@@ -274,6 +286,31 @@ public class GroundEnemy : MonoBehaviour
 
         Destroy(gameObject, 2f);
         enabled = false;
+    }
+
+    void GrantPrideOnce()
+    {
+        if (m_prideGranted) return;
+        m_prideGranted = true;
+
+        if (PrideMeter.Instance == null)
+        {
+            if (m_logMissingPrideMeterOnce && !s_loggedMissingPrideMeter)
+            {
+                s_loggedMissingPrideMeter = true;
+                Debug.LogWarning("PrideMeter sahnede bulunamadý; kibir XP atlandý.");
+            }
+            return;
+        }
+
+        if (m_prideGrant != null)
+        {
+            m_prideGrant.GrantPride();
+            return;
+        }
+
+        float xpToGrant = m_isBoss ? m_bossPrideXp : m_prideXp;
+        PrideMeter.Instance.AddPrideXp(xpToGrant);
     }
 
     void StopAttackRoutine()
