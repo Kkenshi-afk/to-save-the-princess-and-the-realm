@@ -37,6 +37,7 @@ public class HeroKnight2 : MonoBehaviour
 
     public static bool IsAttacking { get; private set; }
     public bool IsInvulnerable => m_rolling;
+    public bool IsBlocking => m_isBlocking && !m_rolling;
 
     private Animator m_animator;
     private Rigidbody2D m_body2d;
@@ -50,6 +51,7 @@ public class HeroKnight2 : MonoBehaviour
     private bool m_isWallSliding = false;
     private bool m_grounded = false;
     private bool m_rolling = false;
+    private bool m_isBlocking = false;
     private bool m_crouching = false;
     private int m_facingDirection = 1;
     private int m_currentAttack = 0;
@@ -63,6 +65,7 @@ public class HeroKnight2 : MonoBehaviour
     void OnDisable()
     {
         IsAttacking = false;
+        m_isBlocking = false;
         m_attackRoutine = null;
     }
 
@@ -93,7 +96,12 @@ public class HeroKnight2 : MonoBehaviour
         if (m_health != null)
         {
             // Roll sırasında hasar yok (i-frames), blokta yarı hasar
-            m_health.DamageFilter = d => m_rolling ? 0 : (m_animator.GetBool("IdleBlock") ? d / 2 : d);
+            m_health.DamageFilter = d =>
+            {
+                if (m_rolling) return 0;
+                bool blocking = m_isBlocking || HasAnimatorBool("IdleBlock");
+                return blocking ? Mathf.Max(1, d / 2) : d;
+            };
             m_health.Hurt += OnHurt;
             m_health.Died += OnDeath;
             m_health.Revived += OnRevive;
@@ -213,6 +221,8 @@ public class HeroKnight2 : MonoBehaviour
         // Attack
         else if (attackPressed && m_timeSinceAttack > 0.25f && !m_rolling)
         {
+            m_isBlocking = false;
+            m_animator.SetBool("IdleBlock", false);
             m_currentAttack++;
 
             if (m_currentAttack > 3)
@@ -232,16 +242,20 @@ public class HeroKnight2 : MonoBehaviour
         // Block
         else if (blockPressed && !m_rolling)
         {
+            m_isBlocking = true;
             m_animator.SetTrigger("Block");
             m_animator.SetBool("IdleBlock", true);
         }
         else if (blockReleased)
         {
+            m_isBlocking = false;
             m_animator.SetBool("IdleBlock", false);
         }
         // Roll
         else if (rollPressed && !m_rolling && !m_isWallSliding)
         {
+            m_isBlocking = false;
+            m_animator.SetBool("IdleBlock", false);
             m_rolling = true;
             m_rollCurrentTime = 0f;
             m_animator.SetTrigger("Roll");
@@ -323,6 +337,7 @@ public class HeroKnight2 : MonoBehaviour
     void OnDeath()
     {
         IsAttacking = false;
+        m_isBlocking = false;
         if (m_attackRoutine != null)
         {
             StopCoroutine(m_attackRoutine);
@@ -349,6 +364,7 @@ public class HeroKnight2 : MonoBehaviour
         m_audio?.ResetDeathState();
 
         IsAttacking = false;
+        m_isBlocking = false;
         m_attackRoutine = null;
         m_rolling = false;
         m_crouching = false;
@@ -396,6 +412,17 @@ public class HeroKnight2 : MonoBehaviour
         Gizmos.color = Color.red;
         Vector2 off = new Vector2(m_facingDirection * m_attackOffset.x, m_attackOffset.y);
         Gizmos.DrawWireSphere((Vector2)transform.position + off, m_attackRange);
+    }
+
+    bool HasAnimatorBool(string paramName)
+    {
+        if (m_animator == null) return false;
+        foreach (AnimatorControllerParameter p in m_animator.parameters)
+        {
+            if (p.name == paramName && p.type == AnimatorControllerParameterType.Bool)
+                return true;
+        }
+        return false;
     }
 
     void SetBoolIfExists(string paramName, bool value)

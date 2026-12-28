@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 5199808636926054892}
   - component: {fileID: 460186474977447230}
   - component: {fileID: 831210436544865504}
+  - component: {fileID: 8134840254832501041}
   m_Layer: 6
   m_Name: Goblin
   m_TagString: Untagged
@@ -358,3 +359,20 @@ MonoBehaviour:
   deathClip: {fileID: 0}
   minPitch: 0.94
   maxPitch: 1.06
+--- !u!114 &8134840254832501041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3186010256546754511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd2738093e033842bcda2cbc2acb8fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTelegraph
+  spriteRenderer: {fileID: 0}
+  telegraphColor: {r: 1, g: 0.32, b: 0.22, a: 1}
+  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  defaultWindup: 0.28
+  hitFlashDuration: 0.08

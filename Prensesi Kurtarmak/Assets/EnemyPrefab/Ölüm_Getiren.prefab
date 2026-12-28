@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 1610489366185663234}
   - component: {fileID: 6764488885432599632}
   - component: {fileID: 5038115687968057958}
+  - component: {fileID: 4264316056117878094}
   m_Layer: 6
   m_Name: "\xD6l\xFCm_Getiren"
   m_TagString: Untagged
@@ -359,3 +360,20 @@ MonoBehaviour:
   deathClip: {fileID: 0}
   minPitch: 0.94
   maxPitch: 1.06
+--- !u!114 &4264316056117878094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4988772762801678320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd2738093e033842bcda2cbc2acb8fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTelegraph
+  spriteRenderer: {fileID: 0}
+  telegraphColor: {r: 1, g: 0.32, b: 0.22, a: 1}
+  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  defaultWindup: 0.28
+  hitFlashDuration: 0.08

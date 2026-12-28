@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 2205889530224657533}
   - component: {fileID: 1373385223943181168}
   - component: {fileID: 1638414951155918158}
+  - component: {fileID: 6734600253604123587}
   m_Layer: 6
   m_Name: FlyingEye
   m_TagString: Untagged
@@ -344,3 +345,20 @@ MonoBehaviour:
   deathClip: {fileID: 0}
   minPitch: 0.95
   maxPitch: 1.05
+--- !u!114 &6734600253604123587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1130747955561193418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd2738093e033842bcda2cbc2acb8fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTelegraph
+  spriteRenderer: {fileID: 0}
+  telegraphColor: {r: 1, g: 0.32, b: 0.22, a: 1}
+  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  defaultWindup: 0.28
+  hitFlashDuration: 0.08
