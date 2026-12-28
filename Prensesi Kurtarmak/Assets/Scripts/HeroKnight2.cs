@@ -12,6 +12,10 @@ public class HeroKnight2 : MonoBehaviour
     [SerializeField] bool m_noBlood = false;
     [SerializeField] GameObject m_slideDust;
 
+    [Header("Hareket Hissi (Coyote & Buffer)")]
+    [SerializeField] float m_coyoteTime = 0.12f;
+    [SerializeField] float m_jumpBufferTime = 0.14f;
+
     [Header("Saldırı")]
     [SerializeField] int m_attackDamage = 10;
     [SerializeField] float m_attackRange = 0.6f;
@@ -20,7 +24,19 @@ public class HeroKnight2 : MonoBehaviour
     [SerializeField] float m_counterWindowAfterHit = 0.25f;
     [SerializeField] LayerMask m_enemyLayer;
 
+    [Header("Hitstop & Kamera Sarsıntısı")]
+    [SerializeField] float m_hitstopDuration = 0.01f;
+    [SerializeField] float m_hitstopTimeScale = 0.025f;
+    [SerializeField] float m_hitShakeIntensity = 0.0075f;
+    [SerializeField] float m_hitShakeDuration = 0.0225f;
+    [SerializeField] float m_hurtShakeIntensity = 0.01f;
+    [SerializeField] float m_hurtShakeDuration = 0.03f;
+
+    [Header("Ses (Opsiyonel)")]
+    [SerializeField] private PlayerAudio m_audio;
+
     public static bool IsAttacking { get; private set; }
+    public bool IsInvulnerable => m_rolling;
 
     private Animator m_animator;
     private Rigidbody2D m_body2d;
@@ -30,6 +46,7 @@ public class HeroKnight2 : MonoBehaviour
     private Sensor_HeroKnight m_wallSensorR2;
     private Sensor_HeroKnight m_wallSensorL1;
     private Sensor_HeroKnight m_wallSensorL2;
+    private Coroutine m_attackRoutine;
     private bool m_isWallSliding = false;
     private bool m_grounded = false;
     private bool m_rolling = false;
@@ -40,10 +57,13 @@ public class HeroKnight2 : MonoBehaviour
     private float m_delayToIdle = 0.0f;
     private float m_rollDuration = 8.0f / 14.0f;
     private float m_rollCurrentTime;
+    private float m_coyoteCounter;
+    private float m_jumpBufferCounter;
 
     void OnDisable()
     {
         IsAttacking = false;
+        m_attackRoutine = null;
     }
 
     void OnDestroy()
@@ -60,6 +80,9 @@ public class HeroKnight2 : MonoBehaviour
     {
         m_animator = GetComponent<Animator>();
         m_body2d = GetComponent<Rigidbody2D>();
+        if (m_audio == null)
+            m_audio = GetComponent<PlayerAudio>();
+
         m_groundSensor = transform.Find("GroundSensor").GetComponent<Sensor_HeroKnight>();
         m_wallSensorR1 = transform.Find("WallSensor_R1").GetComponent<Sensor_HeroKnight>();
         m_wallSensorR2 = transform.Find("WallSensor_R2").GetComponent<Sensor_HeroKnight>();
@@ -69,7 +92,7 @@ public class HeroKnight2 : MonoBehaviour
         m_health = GetComponent<Health>();
         if (m_health != null)
         {
-            // Roll sırasında hasar yok, blokta yarı hasar
+            // Roll sırasında hasar yok (i-frames), blokta yarı hasar
             m_health.DamageFilter = d => m_rolling ? 0 : (m_animator.GetBool("IdleBlock") ? d / 2 : d);
             m_health.Hurt += OnHurt;
             m_health.Died += OnDeath;
@@ -107,13 +130,18 @@ public class HeroKnight2 : MonoBehaviour
             m_animator.SetBool("Grounded", m_grounded);
         }
 
+        // Coyote time sayacı
+        if (m_grounded)
+            m_coyoteCounter = m_coyoteTime;
+        else
+            m_coyoteCounter = Mathf.Max(0f, m_coyoteCounter - Time.deltaTime);
+
         // -- Read input (new Input System) --
         Keyboard kb = Keyboard.current;
         Mouse mouse = Mouse.current;
 
         float inputX = 0f;
         bool deathPressed = false;
-        bool hurtPressed = false;
         bool rollPressed = false;
         bool jumpPressed = false;
         bool crouchHeld = false;
@@ -127,11 +155,15 @@ public class HeroKnight2 : MonoBehaviour
             if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) inputX += 1f;
 
             deathPressed = kb.eKey.wasPressedThisFrame;
-            hurtPressed = kb.qKey.wasPressedThisFrame;
             rollPressed = kb.leftShiftKey.wasPressedThisFrame;
             jumpPressed = kb.spaceKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame;
             crouchHeld = kb.sKey.isPressed;
         }
+
+        if (jumpPressed)
+            m_jumpBufferCounter = m_jumpBufferTime;
+        else
+            m_jumpBufferCounter = Mathf.Max(0f, m_jumpBufferCounter - Time.deltaTime);
 
         if (mouse != null)
         {
@@ -176,11 +208,7 @@ public class HeroKnight2 : MonoBehaviour
         {
             m_animator.SetBool("noBlood", m_noBlood);
             m_animator.SetTrigger("Death");
-        }
-        // Hurt (test tuşu: Q)
-        else if (hurtPressed && !m_rolling)
-        {
-            m_animator.SetTrigger("Hurt");
+            m_audio?.PlayDeath();
         }
         // Attack
         else if (attackPressed && m_timeSinceAttack > 0.25f && !m_rolling)
@@ -195,8 +223,11 @@ public class HeroKnight2 : MonoBehaviour
 
             m_animator.SetTrigger("Attack" + m_currentAttack);
             m_timeSinceAttack = 0.0f;
+            m_audio?.PlaySwing();
 
-            StartCoroutine(DoAttackHit());
+            if (m_attackRoutine != null)
+                StopCoroutine(m_attackRoutine);
+            m_attackRoutine = StartCoroutine(DoAttackHit());
         }
         // Block
         else if (blockPressed && !m_rolling)
@@ -214,14 +245,19 @@ public class HeroKnight2 : MonoBehaviour
             m_rolling = true;
             m_rollCurrentTime = 0f;
             m_animator.SetTrigger("Roll");
+            m_audio?.PlayDash();
             m_body2d.linearVelocity = new Vector2(m_facingDirection * m_rollForce, m_body2d.linearVelocity.y);
         }
-        // Jump
-        else if (jumpPressed && m_grounded && !m_rolling)
+        // Jump (Coyote Time + Jump Buffer)
+        else if (m_jumpBufferCounter > 0f && m_coyoteCounter > 0f && !m_rolling)
         {
+            m_jumpBufferCounter = 0f;
+            m_coyoteCounter = 0f;
+
             m_animator.SetTrigger("Jump");
             m_grounded = false;
             m_animator.SetBool("Grounded", m_grounded);
+            m_audio?.PlayJump();
             m_body2d.linearVelocity = new Vector2(m_body2d.linearVelocity.x, m_jumpForce);
             m_groundSensor.Disable(0.2f);
         }
@@ -247,15 +283,28 @@ public class HeroKnight2 : MonoBehaviour
 
         Vector2 p = AttackPoint();
         HashSet<Health> alreadyHit = new HashSet<Health>();
+        bool hitAny = false;
+
         foreach (Collider2D c in Physics2D.OverlapCircleAll(p, m_attackRange, m_enemyLayer))
         {
             Health h = c.GetComponentInParent<Health>();
             if (h != null && h != m_health && alreadyHit.Add(h))
+            {
                 h.TakeDamage(m_attackDamage, transform.position);
+                hitAny = true;
+            }
+        }
+
+        if (hitAny)
+        {
+            m_audio?.PlayHit();
+            HitstopManager.Instance?.Trigger(m_hitstopDuration, m_hitstopTimeScale);
+            CameraShake2D.Instance?.Shake(m_hitShakeIntensity, m_hitShakeDuration);
         }
 
         yield return new WaitForSeconds(m_counterWindowAfterHit);
         IsAttacking = false;
+        m_attackRoutine = null;
     }
 
     Vector2 AttackPoint()
@@ -267,12 +316,18 @@ public class HeroKnight2 : MonoBehaviour
     {
         if (m_health != null && m_health.IsDead) return;
         m_animator.SetTrigger("Hurt");
+        m_audio?.PlayHurt();
+        CameraShake2D.Instance?.Shake(m_hurtShakeIntensity, m_hurtShakeDuration);
     }
 
     void OnDeath()
     {
         IsAttacking = false;
-        StopAllCoroutines();
+        if (m_attackRoutine != null)
+        {
+            StopCoroutine(m_attackRoutine);
+            m_attackRoutine = null;
+        }
         if (m_body2d != null)
         {
             m_body2d.linearVelocity = Vector2.zero;
@@ -284,18 +339,23 @@ public class HeroKnight2 : MonoBehaviour
         m_animator.ResetTrigger("Attack3");
         m_animator.SetBool("noBlood", m_noBlood);
         m_animator.SetTrigger("Death");
+        m_audio?.PlayDeath();
         enabled = false;
     }
 
     void OnRevive()
     {
         enabled = true;
+        m_audio?.ResetDeathState();
 
         IsAttacking = false;
+        m_attackRoutine = null;
         m_rolling = false;
         m_crouching = false;
         m_isWallSliding = false;
         m_rollCurrentTime = 0f;
+        m_coyoteCounter = 0f;
+        m_jumpBufferCounter = 0f;
         m_currentAttack = 0;
         m_timeSinceAttack = 1.0f;
         m_delayToIdle = 0f;
