@@ -6125,6 +6125,42 @@ MonoBehaviour:
   scrollPickupPrefab: {fileID: 3715990822980217916, guid: 9b384bcf16b2ffe42998a7eb9bf3b2ac, type: 3}
   spawnOffset: {x: 0, y: 0.5}
   popUpForce: 4
+--- !u!114 &997983236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 397656145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd2738093e033842bcda2cbc2acb8fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTelegraph
+  spriteRenderer: {fileID: 0}
+  telegraphColor: {r: 1, g: 0.32, b: 0.22, a: 1}
+  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  defaultWindup: 0.28
+  hitFlashDuration: 0.08
+--- !u!114 &997983237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 397656145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 089cfc8db29a7f34f881e3b4a11db385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossIdentity
+  gunahTipi: 4
+  telegraph: {fileID: 997983236}
+  baseTint: {r: 1, g: 1, b: 1, a: 1}
+  prideMeter: {fileID: 0}
+  defeatPrideXp: 120
+  phase2PrideXp: 40
+  defaultTelegraphDuration: 0.6
 --- !u!1 &1029608092
 GameObject:
   m_ObjectHideFlags: 0
@@ -6141,6 +6177,8 @@ GameObject:
   - component: {fileID: 1029608093}
   - component: {fileID: 1029608099}
   - component: {fileID: 1029608100}
+  - component: {fileID: 1029608101}
+  - component: {fileID: 1029608102}
   m_Layer: 6
   m_Name: Kibir_Boss
   m_TagString: Untagged
@@ -6382,6 +6420,42 @@ MonoBehaviour:
   scrollPickupPrefab: {fileID: 3715990822980217916, guid: 9b384bcf16b2ffe42998a7eb9bf3b2ac, type: 3}
   spawnOffset: {x: 0, y: 0.5}
   popUpForce: 4
+--- !u!114 &1029608101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029608092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 089cfc8db29a7f34f881e3b4a11db385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossIdentity
+  gunahTipi: 6
+  telegraph: {fileID: 1029608102}
+  baseTint: {r: 1, g: 1, b: 1, a: 1}
+  prideMeter: {fileID: 0}
+  defeatPrideXp: 140
+  phase2PrideXp: 70
+  defaultTelegraphDuration: 0.4
+--- !u!114 &1029608102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029608092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd2738093e033842bcda2cbc2acb8fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTelegraph
+  spriteRenderer: {fileID: 0}
+  telegraphColor: {r: 1, g: 0.32, b: 0.22, a: 1}
+  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  defaultWindup: 0.28
+  hitFlashDuration: 0.08
 --- !u!1001 &1036181448
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8547,6 +8621,42 @@ MonoBehaviour:
   scrollPickupPrefab: {fileID: 3715990822980217916, guid: 9b384bcf16b2ffe42998a7eb9bf3b2ac, type: 3}
   spawnOffset: {x: 0, y: 0.5}
   popUpForce: 4
+--- !u!114 &1374837481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908633029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 089cfc8db29a7f34f881e3b4a11db385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossIdentity
+  gunahTipi: 5
+  telegraph: {fileID: 1374837482}
+  baseTint: {r: 1, g: 1, b: 1, a: 1}
+  prideMeter: {fileID: 0}
+  defeatPrideXp: 150
+  phase2PrideXp: 60
+  defaultTelegraphDuration: 0.45
+--- !u!114 &1374837482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908633029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd2738093e033842bcda2cbc2acb8fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTelegraph
+  spriteRenderer: {fileID: 0}
+  telegraphColor: {r: 1, g: 0.32, b: 0.22, a: 1}
+  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  defaultWindup: 0.28
+  hitFlashDuration: 0.08
 --- !u!1 &1375609306
 GameObject:
   m_ObjectHideFlags: 0
@@ -10068,6 +10178,25 @@ MonoBehaviour:
   scrollPickupPrefab: {fileID: 3715990822980217916, guid: 9b384bcf16b2ffe42998a7eb9bf3b2ac, type: 3}
   spawnOffset: {x: 0, y: 0.5}
   popUpForce: 4
+--- !u!114 &1610730112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1610730104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 089cfc8db29a7f34f881e3b4a11db385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossIdentity
+  gunahTipi: 1
+  telegraph: {fileID: 0}
+  baseTint: {r: 1, g: 1, b: 1, a: 1}
+  prideMeter: {fileID: 0}
+  defeatPrideXp: 140
+  phase2PrideXp: 60
+  defaultTelegraphDuration: 0.55
 --- !u!1001 &1624323803
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11239,6 +11368,42 @@ MonoBehaviour:
   scrollPickupPrefab: {fileID: 3715990822980217916, guid: 9b384bcf16b2ffe42998a7eb9bf3b2ac, type: 3}
   spawnOffset: {x: 0, y: 0.5}
   popUpForce: 4
+--- !u!114 &1872511668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872511660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 089cfc8db29a7f34f881e3b4a11db385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossIdentity
+  gunahTipi: 2
+  telegraph: {fileID: 1872511669}
+  baseTint: {r: 1, g: 1, b: 1, a: 1}
+  prideMeter: {fileID: 0}
+  defeatPrideXp: 150
+  phase2PrideXp: 70
+  defaultTelegraphDuration: 0.38
+--- !u!114 &1872511669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872511660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd2738093e033842bcda2cbc2acb8fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTelegraph
+  spriteRenderer: {fileID: 0}
+  telegraphColor: {r: 1, g: 0.32, b: 0.22, a: 1}
+  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  defaultWindup: 0.28
+  hitFlashDuration: 0.08
 --- !u!1001 &1889575550
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12650,6 +12815,42 @@ MonoBehaviour:
   scrollPickupPrefab: {fileID: 3715990822980217916, guid: 9b384bcf16b2ffe42998a7eb9bf3b2ac, type: 3}
   spawnOffset: {x: 0, y: 0.5}
   popUpForce: 4
+--- !u!114 &2093658890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093658882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 089cfc8db29a7f34f881e3b4a11db385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossIdentity
+  gunahTipi: 3
+  telegraph: {fileID: 2093658891}
+  baseTint: {r: 1, g: 1, b: 1, a: 1}
+  prideMeter: {fileID: 0}
+  defeatPrideXp: 130
+  phase2PrideXp: 50
+  defaultTelegraphDuration: 0.45
+--- !u!114 &2093658891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093658882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd2738093e033842bcda2cbc2acb8fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTelegraph
+  spriteRenderer: {fileID: 0}
+  telegraphColor: {r: 1, g: 0.32, b: 0.22, a: 1}
+  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  defaultWindup: 0.28
+  hitFlashDuration: 0.08
 --- !u!1001 &2099449551
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12728,6 +12929,42 @@ MonoBehaviour:
   scrollPickupPrefab: {fileID: 3715990822980217916, guid: 9b384bcf16b2ffe42998a7eb9bf3b2ac, type: 3}
   spawnOffset: {x: 0, y: 0.5}
   popUpForce: 4
+--- !u!114 &2130965525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130965517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 089cfc8db29a7f34f881e3b4a11db385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossIdentity
+  gunahTipi: 0
+  telegraph: {fileID: 2130965526}
+  baseTint: {r: 1, g: 1, b: 1, a: 1}
+  prideMeter: {fileID: 0}
+  defeatPrideXp: 140
+  phase2PrideXp: 50
+  defaultTelegraphDuration: 0.55
+--- !u!114 &2130965526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130965517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd2738093e033842bcda2cbc2acb8fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTelegraph
+  spriteRenderer: {fileID: 0}
+  telegraphColor: {r: 1, g: 0.32, b: 0.22, a: 1}
+  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  defaultWindup: 0.28
+  hitFlashDuration: 0.08
 --- !u!1001 &2131209947
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13027,6 +13264,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5417167459896764174, guid: ff576ae606e3fca44afc1230c4d6c616, type: 3}
       insertIndex: -1
       addedObject: {fileID: 997983235}
+    - targetCorrespondingSourceObject: {fileID: 5417167459896764174, guid: ff576ae606e3fca44afc1230c4d6c616, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 997983237}
+    - targetCorrespondingSourceObject: {fileID: 5417167459896764174, guid: ff576ae606e3fca44afc1230c4d6c616, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 997983236}
   m_SourcePrefab: {fileID: 100100000, guid: ff576ae606e3fca44afc1230c4d6c616, type: 3}
 --- !u!1001 &2006760523083082678
 PrefabInstance:
@@ -13091,6 +13334,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2413450238167659240, guid: e96f507af136a3e4c9370a60d2cab1d3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1374837480}
+    - targetCorrespondingSourceObject: {fileID: 2413450238167659240, guid: e96f507af136a3e4c9370a60d2cab1d3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1374837481}
+    - targetCorrespondingSourceObject: {fileID: 2413450238167659240, guid: e96f507af136a3e4c9370a60d2cab1d3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1374837482}
   m_SourcePrefab: {fileID: 100100000, guid: e96f507af136a3e4c9370a60d2cab1d3, type: 3}
 --- !u!1001 &2049174247198809059
 PrefabInstance:
@@ -13159,6 +13408,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1338694566869222969, guid: cb4154d10cd83104e9c9fec4637a0f45, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1872511667}
+    - targetCorrespondingSourceObject: {fileID: 1338694566869222969, guid: cb4154d10cd83104e9c9fec4637a0f45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1872511668}
+    - targetCorrespondingSourceObject: {fileID: 1338694566869222969, guid: cb4154d10cd83104e9c9fec4637a0f45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1872511669}
   m_SourcePrefab: {fileID: 100100000, guid: cb4154d10cd83104e9c9fec4637a0f45, type: 3}
 --- !u!1001 &4226264868828904613
 PrefabInstance:
@@ -13536,6 +13791,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3953365822903310066, guid: 2aa0a5ef265e04c44b870821451edc14, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2130965524}
+    - targetCorrespondingSourceObject: {fileID: 3953365822903310066, guid: 2aa0a5ef265e04c44b870821451edc14, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2130965525}
+    - targetCorrespondingSourceObject: {fileID: 3953365822903310066, guid: 2aa0a5ef265e04c44b870821451edc14, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2130965526}
   m_SourcePrefab: {fileID: 100100000, guid: 2aa0a5ef265e04c44b870821451edc14, type: 3}
 --- !u!1001 &7895080921067970914
 PrefabInstance:
@@ -13600,6 +13861,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2878301483399301921, guid: 7d3238d43315b9e4ebf43b8d8c031538, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2093658889}
+    - targetCorrespondingSourceObject: {fileID: 2878301483399301921, guid: 7d3238d43315b9e4ebf43b8d8c031538, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2093658890}
+    - targetCorrespondingSourceObject: {fileID: 2878301483399301921, guid: 7d3238d43315b9e4ebf43b8d8c031538, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2093658891}
   m_SourcePrefab: {fileID: 100100000, guid: 7d3238d43315b9e4ebf43b8d8c031538, type: 3}
 --- !u!1001 &8860271356994254227
 PrefabInstance:
@@ -13664,6 +13931,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3340776070332392527, guid: 3ce7272bfcf7d9944bc54553723ef8d2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1610730111}
+    - targetCorrespondingSourceObject: {fileID: 3340776070332392527, guid: 3ce7272bfcf7d9944bc54553723ef8d2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1610730112}
   m_SourcePrefab: {fileID: 100100000, guid: 3ce7272bfcf7d9944bc54553723ef8d2, type: 3}
 --- !u!1001 &8896275456330763414
 PrefabInstance:
