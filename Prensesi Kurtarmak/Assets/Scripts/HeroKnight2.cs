@@ -24,6 +24,9 @@ public class HeroKnight2 : MonoBehaviour
     [SerializeField] float m_counterWindowAfterHit = 0.25f;
     [SerializeField] LayerMask m_enemyLayer;
 
+    [Header("Stamina")]
+    [SerializeField] private StaminaSystem m_stamina;
+
     [Header("Hitstop & Kamera Sarsıntısı")]
     [SerializeField] float m_hitstopDuration = 0.01f;
     [SerializeField] float m_hitstopTimeScale = 0.025f;
@@ -83,6 +86,8 @@ public class HeroKnight2 : MonoBehaviour
     {
         m_animator = GetComponent<Animator>();
         m_body2d = GetComponent<Rigidbody2D>();
+        if (m_stamina == null)
+            m_stamina = GetComponent<StaminaSystem>();
         if (m_audio == null)
             m_audio = GetComponent<PlayerAudio>();
 
@@ -95,11 +100,10 @@ public class HeroKnight2 : MonoBehaviour
         m_health = GetComponent<Health>();
         if (m_health != null)
         {
-            // Roll sırasında hasar yok (i-frames), blokta yarı hasar
             m_health.DamageFilter = d =>
             {
                 if (m_rolling) return 0;
-                bool blocking = m_isBlocking || HasAnimatorBool("IdleBlock");
+                bool blocking = m_isBlocking && !m_rolling;
                 return blocking ? Mathf.Max(1, d / 2) : d;
             };
             m_health.Hurt += OnHurt;
@@ -110,41 +114,33 @@ public class HeroKnight2 : MonoBehaviour
 
     void Update()
     {
-        // Karakter öldüyse hiçbir hareket veya animasyon komutu çalıştırma
         if (m_health != null && m_health.IsDead) return;
 
-        // Increase timer that controls attack combo
         m_timeSinceAttack += Time.deltaTime;
 
-        // Increase timer that checks roll duration
         if (m_rolling)
             m_rollCurrentTime += Time.deltaTime;
 
-        // Disable rolling if timer extends duration
         if (m_rollCurrentTime > m_rollDuration)
             m_rolling = false;
 
-        // Check if character just landed on the ground
         if (!m_grounded && m_groundSensor.State())
         {
             m_grounded = true;
             m_animator.SetBool("Grounded", m_grounded);
         }
 
-        // Check if character just started falling
         if (m_grounded && !m_groundSensor.State())
         {
             m_grounded = false;
             m_animator.SetBool("Grounded", m_grounded);
         }
 
-        // Coyote time sayacı
         if (m_grounded)
             m_coyoteCounter = m_coyoteTime;
         else
             m_coyoteCounter = Mathf.Max(0f, m_coyoteCounter - Time.deltaTime);
 
-        // -- Read input (new Input System) --
         Keyboard kb = Keyboard.current;
         Mouse mouse = Mouse.current;
 
@@ -155,6 +151,7 @@ public class HeroKnight2 : MonoBehaviour
         bool crouchHeld = false;
         bool attackPressed = false;
         bool blockPressed = false;
+        bool blockHeld = false;
         bool blockReleased = false;
 
         if (kb != null)
@@ -177,10 +174,10 @@ public class HeroKnight2 : MonoBehaviour
         {
             attackPressed = mouse.leftButton.wasPressedThisFrame;
             blockPressed = mouse.rightButton.wasPressedThisFrame;
+            blockHeld = mouse.rightButton.isPressed;
             blockReleased = mouse.rightButton.wasReleasedThisFrame;
         }
 
-        // -- Handle movement --
         if (inputX > 0)
         {
             GetComponent<SpriteRenderer>().flipX = false;
@@ -192,22 +189,40 @@ public class HeroKnight2 : MonoBehaviour
             m_facingDirection = -1;
         }
 
-        // Crouch (only on the ground and not while rolling)
         m_crouching = crouchHeld && m_grounded && !m_rolling;
         SetBoolIfExists("Crouch", m_crouching);
 
-        // Move
         if (!m_rolling)
         {
             float speed = m_crouching ? m_speed * m_crouchSpeedMultiplier : m_speed;
             m_body2d.linearVelocity = new Vector2(inputX * speed, m_body2d.linearVelocity.y);
         }
 
-        // Set AirSpeed in animator
+        // Blok tutarken stamina tüketimi; biterse veya tuş bırakılırsa blok düşer
+        if (m_isBlocking && !m_rolling)
+        {
+            if (!blockHeld || m_stamina == null || m_stamina.IsExhausted)
+            {
+                m_isBlocking = false;
+                SetBoolIfExists("IdleBlock", false);
+            }
+            else
+            {
+                m_stamina.DrainBlockContinuous(Time.deltaTime);
+                if (m_stamina.IsExhausted)
+                {
+                    m_isBlocking = false;
+                    SetBoolIfExists("IdleBlock", false);
+                }
+            }
+        }
+
+        bool isMoving = Mathf.Abs(inputX) > Mathf.Epsilon && m_grounded && !m_rolling;
+        bool isBlockingNow = m_isBlocking && !m_rolling;
+        m_stamina?.TickRegeneration(isMoving, isBlockingNow, m_rolling, m_health != null && m_health.IsDead);
+
         m_animator.SetFloat("AirSpeedY", m_body2d.linearVelocity.y);
 
-        // -- Handle Animations --
-        // Wall Slide
         m_isWallSliding = (m_wallSensorR1.State() && m_wallSensorR2.State()) || (m_wallSensorL1.State() && m_wallSensorL2.State());
         m_animator.SetBool("WallSlide", m_isWallSliding);
 
@@ -218,11 +233,14 @@ public class HeroKnight2 : MonoBehaviour
             m_animator.SetTrigger("Death");
             m_audio?.PlayDeath();
         }
-        // Attack
+        // Attack (stamina yetmezse vurmaz)
         else if (attackPressed && m_timeSinceAttack > 0.25f && !m_rolling)
         {
+            if (m_stamina != null && !m_stamina.TrySpend(m_stamina.AttackCost, 1.0f))
+                goto SkipActionTriggers;
+
             m_isBlocking = false;
-            m_animator.SetBool("IdleBlock", false);
+            SetBoolIfExists("IdleBlock", false);
             m_currentAttack++;
 
             if (m_currentAttack > 3)
@@ -239,32 +257,44 @@ public class HeroKnight2 : MonoBehaviour
                 StopCoroutine(m_attackRoutine);
             m_attackRoutine = StartCoroutine(DoAttackHit());
         }
-        // Block
+        // Block (stamina yetmezse blok açmaz)
         else if (blockPressed && !m_rolling)
         {
+            if (m_stamina != null && !m_stamina.TrySpend(m_stamina.BlockStartCost, 0.8f))
+                goto SkipActionTriggers;
+
             m_isBlocking = true;
             m_animator.SetTrigger("Block");
-            m_animator.SetBool("IdleBlock", true);
+            SetBoolIfExists("IdleBlock", true);
         }
         else if (blockReleased)
         {
             m_isBlocking = false;
-            m_animator.SetBool("IdleBlock", false);
+            SetBoolIfExists("IdleBlock", false);
         }
-        // Roll
-        else if (rollPressed && !m_rolling && !m_isWallSliding)
+        // Roll (RollCost yoksa kesinlikle çalışmaz)
+        else if (rollPressed && !m_rolling && !m_isWallSliding && m_grounded)
         {
+            if (m_stamina != null && !m_stamina.TrySpend(m_stamina.RollCost, 1.2f))
+                goto SkipActionTriggers;
+
             m_isBlocking = false;
-            m_animator.SetBool("IdleBlock", false);
+            SetBoolIfExists("IdleBlock", false);
             m_rolling = true;
             m_rollCurrentTime = 0f;
             m_animator.SetTrigger("Roll");
             m_audio?.PlayDash();
             m_body2d.linearVelocity = new Vector2(m_facingDirection * m_rollForce, m_body2d.linearVelocity.y);
         }
-        // Jump (Coyote Time + Jump Buffer)
+        // Jump (stamina yetmezse zıplamaz)
         else if (m_jumpBufferCounter > 0f && m_coyoteCounter > 0f && !m_rolling)
         {
+            if (m_stamina != null && !m_stamina.TrySpend(m_stamina.JumpCost, 0.7f))
+            {
+                m_jumpBufferCounter = 0f;
+                goto SkipActionTriggers;
+            }
+
             m_jumpBufferCounter = 0f;
             m_coyoteCounter = 0f;
 
@@ -275,14 +305,14 @@ public class HeroKnight2 : MonoBehaviour
             m_body2d.linearVelocity = new Vector2(m_body2d.linearVelocity.x, m_jumpForce);
             m_groundSensor.Disable(0.2f);
         }
-        // Run
-        else if (Mathf.Abs(inputX) > Mathf.Epsilon)
+
+    SkipActionTriggers:
+        if (Mathf.Abs(inputX) > Mathf.Epsilon && !m_rolling)
         {
             m_delayToIdle = 0.05f;
             m_animator.SetInteger("AnimState", 1);
         }
-        // Idle
-        else
+        else if (!m_rolling)
         {
             m_delayToIdle -= Time.deltaTime;
             if (m_delayToIdle < 0)
@@ -362,6 +392,7 @@ public class HeroKnight2 : MonoBehaviour
     {
         enabled = true;
         m_audio?.ResetDeathState();
+        m_stamina?.RestoreFull();
 
         IsAttacking = false;
         m_isBlocking = false;
@@ -398,7 +429,7 @@ public class HeroKnight2 : MonoBehaviour
             m_animator.ResetTrigger("Attack1");
             m_animator.ResetTrigger("Attack2");
             m_animator.ResetTrigger("Attack3");
-            m_animator.SetBool("IdleBlock", false);
+            SetBoolIfExists("IdleBlock", false);
             m_animator.SetBool("WallSlide", false);
             SetBoolIfExists("Crouch", false);
             m_animator.SetInteger("AnimState", 0);

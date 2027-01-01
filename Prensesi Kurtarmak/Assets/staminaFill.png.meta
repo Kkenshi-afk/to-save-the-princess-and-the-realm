@@ -1,0 +1,3109 @@
+fileFormatVersion: 2
+guid: 59d2401d738c48744acc6366ab035d30
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1599719868399790073
+    second: staminaFill_0
+  - first:
+      213: -1497259968709817496
+    second: staminaFill_1
+  - first:
+      213: 7773499299740847047
+    second: staminaFill_2
+  - first:
+      213: 6152527293638644346
+    second: staminaFill_3
+  - first:
+      213: -6435543356108140306
+    second: staminaFill_4
+  - first:
+      213: 6820969454631229852
+    second: staminaFill_5
+  - first:
+      213: -1610252273034228810
+    second: staminaFill_6
+  - first:
+      213: 92148564610554090
+    second: staminaFill_7
+  - first:
+      213: 1737324983889209549
+    second: staminaFill_8
+  - first:
+      213: 1170027969041252976
+    second: staminaFill_9
+  - first:
+      213: -8870155605139975832
+    second: staminaFill_10
+  - first:
+      213: -51448874315080911
+    second: staminaFill_11
+  - first:
+      213: -3413128956820332648
+    second: staminaFill_12
+  - first:
+      213: -3090454785906803082
+    second: staminaFill_13
+  - first:
+      213: 3816557472304481228
+    second: staminaFill_14
+  - first:
+      213: -139486786504611218
+    second: staminaFill_15
+  - first:
+      213: 6929872607966188910
+    second: staminaFill_16
+  - first:
+      213: -8340213279948207677
+    second: staminaFill_17
+  - first:
+      213: -2403578977805167287
+    second: staminaFill_18
+  - first:
+      213: 3485776174707370869
+    second: staminaFill_19
+  - first:
+      213: -4977385413037434945
+    second: staminaFill_20
+  - first:
+      213: 7371223781730155772
+    second: staminaFill_21
+  - first:
+      213: 4994182840016410098
+    second: staminaFill_22
+  - first:
+      213: -9104265847413530663
+    second: staminaFill_23
+  - first:
+      213: -1170091166299912755
+    second: staminaFill_24
+  - first:
+      213: -1928567872542911221
+    second: staminaFill_25
+  - first:
+      213: -7940805717303089708
+    second: staminaFill_26
+  - first:
+      213: -8311388743012135908
+    second: staminaFill_27
+  - first:
+      213: -3369885336587094952
+    second: staminaFill_28
+  - first:
+      213: -84545998144110864
+    second: staminaFill_29
+  - first:
+      213: -3701934946481009545
+    second: staminaFill_30
+  - first:
+      213: -8213614694798442402
+    second: staminaFill_31
+  - first:
+      213: -4225561456220759598
+    second: staminaFill_32
+  - first:
+      213: 3667674164628999748
+    second: staminaFill_33
+  - first:
+      213: -4476963653878619551
+    second: staminaFill_34
+  - first:
+      213: -5676903465282946863
+    second: staminaFill_35
+  - first:
+      213: 3067847123740127259
+    second: staminaFill_36
+  - first:
+      213: -5370997414352504386
+    second: staminaFill_37
+  - first:
+      213: 1072457123638244785
+    second: staminaFill_38
+  - first:
+      213: -28641241490713409
+    second: staminaFill_39
+  - first:
+      213: -3357172455202990024
+    second: staminaFill_40
+  - first:
+      213: -3940819935945748743
+    second: staminaFill_41
+  - first:
+      213: 3450916520534206474
+    second: staminaFill_42
+  - first:
+      213: -2009375807751234078
+    second: staminaFill_43
+  - first:
+      213: 2520725358488765737
+    second: staminaFill_44
+  - first:
+      213: -1083564114436514699
+    second: staminaFill_45
+  - first:
+      213: -6571932779435905600
+    second: staminaFill_46
+  - first:
+      213: 6913349800588010116
+    second: staminaFill_47
+  - first:
+      213: -1159625490308902361
+    second: staminaFill_48
+  - first:
+      213: 8730803647538014388
+    second: staminaFill_49
+  - first:
+      213: -2067507353782431129
+    second: staminaFill_50
+  - first:
+      213: -6942515228876343369
+    second: staminaFill_51
+  - first:
+      213: 1455463912412493131
+    second: staminaFill_52
+  - first:
+      213: -7550487102478495847
+    second: staminaFill_53
+  - first:
+      213: -6710318766289995095
+    second: staminaFill_54
+  - first:
+      213: 466873114185488106
+    second: staminaFill_55
+  - first:
+      213: 212987719071876200
+    second: staminaFill_56
+  - first:
+      213: -2993568804366049661
+    second: staminaFill_57
+  - first:
+      213: -4272412838587179563
+    second: staminaFill_58
+  - first:
+      213: -1319707276593890198
+    second: staminaFill_59
+  - first:
+      213: 3211037862063204644
+    second: staminaFill_60
+  - first:
+      213: -6236956605687139052
+    second: staminaFill_61
+  - first:
+      213: -8096127669556930094
+    second: staminaFill_62
+  - first:
+      213: -4104029411328764551
+    second: staminaFill_63
+  - first:
+      213: 1981338184877861482
+    second: staminaFill_64
+  - first:
+      213: -1603510677633588915
+    second: staminaFill_65
+  - first:
+      213: 1191958416960203598
+    second: staminaFill_66
+  - first:
+      213: -3659331576817364569
+    second: staminaFill_67
+  - first:
+      213: 6282877808165017296
+    second: staminaFill_68
+  - first:
+      213: 4660774696135595863
+    second: staminaFill_69
+  - first:
+      213: -407519064224918673
+    second: staminaFill_70
+  - first:
+      213: 5056546299246125669
+    second: staminaFill_71
+  - first:
+      213: -3109369955441044438
+    second: staminaFill_72
+  - first:
+      213: 6928828764968776076
+    second: staminaFill_73
+  - first:
+      213: -1746935813124866330
+    second: staminaFill_74
+  - first:
+      213: 7281198634893408568
+    second: staminaFill_75
+  - first:
+      213: -1394639403856521308
+    second: staminaFill_76
+  - first:
+      213: 5523301124509599965
+    second: staminaFill_77
+  - first:
+      213: 3973984177507160712
+    second: staminaFill_78
+  - first:
+      213: 7597369153945353414
+    second: staminaFill_79
+  - first:
+      213: -6028606550212858689
+    second: staminaFill_80
+  - first:
+      213: -6674754206209215089
+    second: staminaFill_81
+  - first:
+      213: 4852266555601710043
+    second: staminaFill_82
+  - first:
+      213: 5850081366234199213
+    second: staminaFill_83
+  - first:
+      213: 5657128758014681119
+    second: staminaFill_84
+  - first:
+      213: 8248518317384801985
+    second: staminaFill_85
+  - first:
+      213: -854165258105579191
+    second: staminaFill_86
+  - first:
+      213: 5943898036481583069
+    second: staminaFill_87
+  - first:
+      213: -7879151346491825910
+    second: staminaFill_88
+  - first:
+      213: 6366280791663972388
+    second: staminaFill_89
+  - first:
+      213: -8066702128316812837
+    second: staminaFill_90
+  - first:
+      213: 5582265262062096001
+    second: staminaFill_91
+  - first:
+      213: 2864858653663479246
+    second: staminaFill_92
+  - first:
+      213: 2442286607848960069
+    second: staminaFill_93
+  - first:
+      213: 2385713736516717665
+    second: staminaFill_94
+  - first:
+      213: -4202081517866860547
+    second: staminaFill_95
+  - first:
+      213: 2477168110960559811
+    second: staminaFill_96
+  - first:
+      213: -4933744071809040353
+    second: staminaFill_97
+  - first:
+      213: -5259219904276114538
+    second: staminaFill_98
+  - first:
+      213: 752342024952544315
+    second: staminaFill_99
+  - first:
+      213: 3583553908187576270
+    second: staminaFill_100
+  - first:
+      213: -5996127944030906686
+    second: staminaFill_101
+  - first:
+      213: 6200455859470591538
+    second: staminaFill_102
+  - first:
+      213: 3517665519313113672
+    second: staminaFill_103
+  - first:
+      213: -4218112701348944198
+    second: staminaFill_104
+  - first:
+      213: -3676874795907356414
+    second: staminaFill_105
+  - first:
+      213: 1010707228969963992
+    second: staminaFill_106
+  - first:
+      213: -8869171163116148050
+    second: staminaFill_107
+  - first:
+      213: -258692180452231045
+    second: staminaFill_108
+  - first:
+      213: 3864149570406996458
+    second: staminaFill_109
+  - first:
+      213: 1772361771522697657
+    second: staminaFill_110
+  - first:
+      213: 8402380609944443701
+    second: staminaFill_111
+  - first:
+      213: -1127937397049897461
+    second: staminaFill_112
+  - first:
+      213: -8937692026417848376
+    second: staminaFill_113
+  - first:
+      213: 4699340591458513271
+    second: staminaFill_114
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: staminaFill_0
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 0
+        width: 2563
+        height: 1512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f7aa10aeb8533610800000000000000
+      internalID: 1599719868399790073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_1
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 607
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b83a4cdf9a83be0800000000000000
+      internalID: -1497259968709817496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_2
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 577
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cb0dc66d6401eb60800000000000000
+      internalID: 7773499299740847047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_3
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 581
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a721a30e9fa226550800000000000000
+      internalID: 6152527293638644346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_4
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 579
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee09c822a6b50b6a0800000000000000
+      internalID: -6435543356108140306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_5
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 578
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9995177493f8ae50800000000000000
+      internalID: 6820969454631229852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_6
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 583
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bb8703d61c37a9e0800000000000000
+      internalID: -1610252273034228810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_7
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 585
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae89c2c91a0674100800000000000000
+      internalID: 92148564610554090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_8
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 585
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc8a02c3ed73c1810800000000000000
+      internalID: 1737324983889209549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_9
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 590
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 072c9ff1d36cc3010800000000000000
+      internalID: 1170027969041252976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_10
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 594
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86111352970e6e480800000000000000
+      internalID: -8870155605139975832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_11
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 495
+        width: 95
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b1b5a7587394ff0800000000000000
+      internalID: -51448874315080911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_12
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 576
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89fdf1c1c4122a0d0800000000000000
+      internalID: -3413128956820332648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_13
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 587
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67e7e930fbf7c15d0800000000000000
+      internalID: -3090454785906803082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_14
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 580
+        width: 30
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc34291dcc227f430800000000000000
+      internalID: 3816557472304481228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_15
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 592
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6a2887b181701ef0800000000000000
+      internalID: -139486786504611218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_16
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 608
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e65d880cb6adb2060800000000000000
+      internalID: 6929872607966188910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_17
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 578
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c901b1d53c914c80800000000000000
+      internalID: -8340213279948207677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_18
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 588
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 945935687a5c4aed0800000000000000
+      internalID: -2403578977805167287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_19
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 575
+        width: 126
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57be3f366f6ff5030800000000000000
+      internalID: 3485776174707370869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_20
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 609
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb751b19656cceab0800000000000000
+      internalID: -4977385413037434945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_21
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 609
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfcffed99f8db4660800000000000000
+      internalID: 7371223781730155772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_22
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 497
+        width: 50
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f5978a25d6ee4540800000000000000
+      internalID: 4994182840016410098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_23
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 600
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9df1230c27627a180800000000000000
+      internalID: -9104265847413530663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_24
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 522
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc50fdd984003cfe0800000000000000
+      internalID: -1170091166299912755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_25
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 506
+        width: 18
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0559d7ecb95c35e0800000000000000
+      internalID: -1928567872542911221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_26
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 575
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d522c5b5479cc190800000000000000
+      internalID: -7940805717303089708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_27
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 576
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1cc49e49f308ac80800000000000000
+      internalID: -8311388743012135908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_28
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 609
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 854bdea0423cb31d0800000000000000
+      internalID: -3369885336587094952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_29
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 596
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe7075dcd1a3def0800000000000000
+      internalID: -84545998144110864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_30
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 529
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c0565a7c510acc0800000000000000
+      internalID: -3701934946481009545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_31
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 505
+        width: 106
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e504c92e3f0630e80800000000000000
+      internalID: -8213614694798442402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_32
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 589
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d911695e3acb55c0800000000000000
+      internalID: -4225561456220759598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_33
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 528
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44ec696783236e230800000000000000
+      internalID: 3667674164628999748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_34
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 607
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162ea3ad641aed1c0800000000000000
+      internalID: -4476963653878619551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_35
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 516
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d830a730669731b0800000000000000
+      internalID: -5676903465282946863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_36
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 477
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b10fbb374be239a20800000000000000
+      internalID: 3067847123740127259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_37
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 484
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb93af3fe426675b0800000000000000
+      internalID: -5370997414352504386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_38
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 601
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b57b43621222ee00800000000000000
+      internalID: 1072457123638244785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_39
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 607
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb4150f41fe3a9ff0800000000000000
+      internalID: -28641241490713409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_40
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 609
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83856e5607de861d0800000000000000
+      internalID: -3357172455202990024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_41
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 532
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fe0d2ac5256f49c0800000000000000
+      internalID: -3940819935945748743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_42
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 587
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a08e7fbaa4e14ef20800000000000000
+      internalID: 3450916520534206474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_43
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 609
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed59b659534d14e0800000000000000
+      internalID: -2009375807751234078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_44
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 575
+        width: 28
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 925ca01bb5a6bf220800000000000000
+      internalID: 2520725358488765737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_45
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 602
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57c96abcd2866f0f0800000000000000
+      internalID: -1083564114436514699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_46
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 496
+        width: 120
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd2af9e4fdcbc4a0800000000000000
+      internalID: -6571932779435905600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_47
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 582
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 482e010e30721ff50800000000000000
+      internalID: 6913349800588010116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_48
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 581
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72256a1b2ce28efe0800000000000000
+      internalID: -1159625490308902361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_49
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 522
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b8203fd8ab0a2970800000000000000
+      internalID: 8730803647538014388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_50
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 519
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7625a4f040dbe43e0800000000000000
+      internalID: -2067507353782431129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_51
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 455
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b7f51fae2b37af90800000000000000
+      internalID: -6942515228876343369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_52
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 600
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b453fba87b8d23410800000000000000
+      internalID: 1455463912412493131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_53
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 525
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99fc9970cf7473790800000000000000
+      internalID: -7550487102478495847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_54
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 536
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aab5a582a820e2a0800000000000000
+      internalID: -6710318766289995095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_55
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 523
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae6d43eaf9aaa7600800000000000000
+      internalID: 466873114185488106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_56
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 518
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 864ccc8b33fa4f200800000000000000
+      internalID: 212987719071876200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_57
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 608
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38e12157805b476d0800000000000000
+      internalID: -2993568804366049661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_58
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 589
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd5136d82755b4c0800000000000000
+      internalID: -4272412838587179563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_59
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 575
+        width: 40
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6c7f1b59357fade0800000000000000
+      internalID: -1319707276593890198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_60
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 605
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4296b983ce5ef8c20800000000000000
+      internalID: 3211037862063204644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_61
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 594
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 415fd7e0301e179a0800000000000000
+      internalID: -6236956605687139052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_62
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 508
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d919d797c6c4af80800000000000000
+      internalID: -8096127669556930094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_63
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 575
+        width: 48
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9755ef59efe8b07c0800000000000000
+      internalID: -4104029411328764551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_64
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 575
+        width: 40
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6aef81e4902f7b10800000000000000
+      internalID: 1981338184877861482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_65
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 595
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d41aa12d88f2fb9e0800000000000000
+      internalID: -1603510677633588915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_66
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 598
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4b23fd6ddfaa8010800000000000000
+      internalID: 1191958416960203598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_67
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 585
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a15e60a151773dc0800000000000000
+      internalID: -3659331576817364569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_68
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 575
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d65cd21414413750800000000000000
+      internalID: 6282877808165017296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_69
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 584
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7579a4d64e56ea040800000000000000
+      internalID: 4660774696135595863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_70
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 586
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f639ca9f193385af0800000000000000
+      internalID: -407519064224918673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_71
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 575
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 562a1e481167c2640800000000000000
+      internalID: 5056546299246125669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_72
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 575
+        width: 60
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a241aaaef7c49d4d0800000000000000
+      internalID: -3109369955441044438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_73
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 596
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c81f87d1d05282060800000000000000
+      internalID: 6928828764968776076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_74
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 575
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eeb8453223a1c7e0800000000000000
+      internalID: -1746935813124866330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_75
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 590
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83971ebb4930c0560800000000000000
+      internalID: 7281198634893408568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_76
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 575
+        width: 27
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a79e5fe9de35ace0800000000000000
+      internalID: -1394639403856521308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_77
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 575
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd809e9eb15b6ac40800000000000000
+      internalID: 5523301124509599965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_78
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 575
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 882565bed8d662730800000000000000
+      internalID: 3973984177507160712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_79
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 575
+        width: 40
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cc3c603ef64f6960800000000000000
+      internalID: 7597369153945353414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_80
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 575
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbc28f39846165ca0800000000000000
+      internalID: -6028606550212858689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_81
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 575
+        width: 72
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f85fadfe9628e53a0800000000000000
+      internalID: -6674754206209215089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_82
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 586
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdbe52259b6b65340800000000000000
+      internalID: 4852266555601710043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_83
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 494
+        width: 336
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da4758de10aaf2150800000000000000
+      internalID: 5850081366234199213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_84
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 581
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f10ac16f1a8228e40800000000000000
+      internalID: 5657128758014681119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_85
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 575
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce160705bf987270800000000000000
+      internalID: 8248518317384801985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_86
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 576
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 949132b29356524f0800000000000000
+      internalID: -854165258105579191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_87
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 575
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd760a5a5c7fc7250800000000000000
+      internalID: 5943898036481583069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_88
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 590
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0160dc8891a7a290800000000000000
+      internalID: -7879151346491825910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_89
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 575
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 420168766a2995850800000000000000
+      internalID: 6366280791663972388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_90
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 581
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd1f9cc47215d0090800000000000000
+      internalID: -8066702128316812837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_91
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 575
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18ec6330ea0387d40800000000000000
+      internalID: 5582265262062096001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_92
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 589
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec5c05f44c502c720800000000000000
+      internalID: 2864858653663479246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_93
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 585
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 540f784eabeb4e120800000000000000
+      internalID: 2442286607848960069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_94
+      rect:
+        serializedVersion: 2
+        x: 1492
+        y: 499
+        width: 130
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16c49d8d002cb1120800000000000000
+      internalID: 2385713736516717665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_95
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 590
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dffbf428f153fa5c0800000000000000
+      internalID: -4202081517866860547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_96
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 575
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c6cab6b54ba06220800000000000000
+      internalID: 2477168110960559811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_97
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 586
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f10022328e1d78bb0800000000000000
+      internalID: -4933744071809040353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_98
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 578
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69355f19c5f7307b0800000000000000
+      internalID: -5259219904276114538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_99
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 586
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3cf4eae51bd07a00800000000000000
+      internalID: 752342024952544315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_100
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 575
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec7bbf20b475bb130800000000000000
+      internalID: 3583553908187576270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_101
+      rect:
+        serializedVersion: 2
+        x: 1578
+        y: 588
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c69e3c576979cca0800000000000000
+      internalID: -5996127944030906686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_102
+      rect:
+        serializedVersion: 2
+        x: 1578
+        y: 575
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 236eb35b0c17c0650800000000000000
+      internalID: 6200455859470591538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_103
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 591
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8425c45072241d030800000000000000
+      internalID: 3517665519313113672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_104
+      rect:
+        serializedVersion: 2
+        x: 1588
+        y: 575
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6688db8d04675c0800000000000000
+      internalID: -4218112701348944198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_105
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 588
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 209ea52aadd19fcc0800000000000000
+      internalID: -3676874795907356414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_106
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 584
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d19caaaed0c60e00800000000000000
+      internalID: 1010707228969963992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_107
+      rect:
+        serializedVersion: 2
+        x: 1610
+        y: 575
+        width: 26
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaae25a61df5ae480800000000000000
+      internalID: -8869171163116148050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_108
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 585
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7839fd15d0f86cf0800000000000000
+      internalID: -258692180452231045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_109
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 576
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae95617af8730a530800000000000000
+      internalID: 3864149570406996458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_110
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 583
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b9a71d04a1b89810800000000000000
+      internalID: 1772361771522697657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_111
+      rect:
+        serializedVersion: 2
+        x: 1668
+        y: 582
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b5e53a5a04b9470800000000000000
+      internalID: 8402380609944443701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_112
+      rect:
+        serializedVersion: 2
+        x: 1674
+        y: 577
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0e46f7d9e2c850f0800000000000000
+      internalID: -1127937397049897461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_113
+      rect:
+        serializedVersion: 2
+        x: 1688
+        y: 583
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cfd585b470f6f380800000000000000
+      internalID: -8937692026417848376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staminaFill_114
+      rect:
+        serializedVersion: 2
+        x: 1714
+        y: 577
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7717578ae59673140800000000000000
+      internalID: 4699340591458513271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      staminaFill_0: 1599719868399790073
+      staminaFill_1: -1497259968709817496
+      staminaFill_10: -8870155605139975832
+      staminaFill_100: 3583553908187576270
+      staminaFill_101: -5996127944030906686
+      staminaFill_102: 6200455859470591538
+      staminaFill_103: 3517665519313113672
+      staminaFill_104: -4218112701348944198
+      staminaFill_105: -3676874795907356414
+      staminaFill_106: 1010707228969963992
+      staminaFill_107: -8869171163116148050
+      staminaFill_108: -258692180452231045
+      staminaFill_109: 3864149570406996458
+      staminaFill_11: -51448874315080911
+      staminaFill_110: 1772361771522697657
+      staminaFill_111: 8402380609944443701
+      staminaFill_112: -1127937397049897461
+      staminaFill_113: -8937692026417848376
+      staminaFill_114: 4699340591458513271
+      staminaFill_12: -3413128956820332648
+      staminaFill_13: -3090454785906803082
+      staminaFill_14: 3816557472304481228
+      staminaFill_15: -139486786504611218
+      staminaFill_16: 6929872607966188910
+      staminaFill_17: -8340213279948207677
+      staminaFill_18: -2403578977805167287
+      staminaFill_19: 3485776174707370869
+      staminaFill_2: 7773499299740847047
+      staminaFill_20: -4977385413037434945
+      staminaFill_21: 7371223781730155772
+      staminaFill_22: 4994182840016410098
+      staminaFill_23: -9104265847413530663
+      staminaFill_24: -1170091166299912755
+      staminaFill_25: -1928567872542911221
+      staminaFill_26: -7940805717303089708
+      staminaFill_27: -8311388743012135908
+      staminaFill_28: -3369885336587094952
+      staminaFill_29: -84545998144110864
+      staminaFill_3: 6152527293638644346
+      staminaFill_30: -3701934946481009545
+      staminaFill_31: -8213614694798442402
+      staminaFill_32: -4225561456220759598
+      staminaFill_33: 3667674164628999748
+      staminaFill_34: -4476963653878619551
+      staminaFill_35: -5676903465282946863
+      staminaFill_36: 3067847123740127259
+      staminaFill_37: -5370997414352504386
+      staminaFill_38: 1072457123638244785
+      staminaFill_39: -28641241490713409
+      staminaFill_4: -6435543356108140306
+      staminaFill_40: -3357172455202990024
+      staminaFill_41: -3940819935945748743
+      staminaFill_42: 3450916520534206474
+      staminaFill_43: -2009375807751234078
+      staminaFill_44: 2520725358488765737
+      staminaFill_45: -1083564114436514699
+      staminaFill_46: -6571932779435905600
+      staminaFill_47: 6913349800588010116
+      staminaFill_48: -1159625490308902361
+      staminaFill_49: 8730803647538014388
+      staminaFill_5: 6820969454631229852
+      staminaFill_50: -2067507353782431129
+      staminaFill_51: -6942515228876343369
+      staminaFill_52: 1455463912412493131
+      staminaFill_53: -7550487102478495847
+      staminaFill_54: -6710318766289995095
+      staminaFill_55: 466873114185488106
+      staminaFill_56: 212987719071876200
+      staminaFill_57: -2993568804366049661
+      staminaFill_58: -4272412838587179563
+      staminaFill_59: -1319707276593890198
+      staminaFill_6: -1610252273034228810
+      staminaFill_60: 3211037862063204644
+      staminaFill_61: -6236956605687139052
+      staminaFill_62: -8096127669556930094
+      staminaFill_63: -4104029411328764551
+      staminaFill_64: 1981338184877861482
+      staminaFill_65: -1603510677633588915
+      staminaFill_66: 1191958416960203598
+      staminaFill_67: -3659331576817364569
+      staminaFill_68: 6282877808165017296
+      staminaFill_69: 4660774696135595863
+      staminaFill_7: 92148564610554090
+      staminaFill_70: -407519064224918673
+      staminaFill_71: 5056546299246125669
+      staminaFill_72: -3109369955441044438
+      staminaFill_73: 6928828764968776076
+      staminaFill_74: -1746935813124866330
+      staminaFill_75: 7281198634893408568
+      staminaFill_76: -1394639403856521308
+      staminaFill_77: 5523301124509599965
+      staminaFill_78: 3973984177507160712
+      staminaFill_79: 7597369153945353414
+      staminaFill_8: 1737324983889209549
+      staminaFill_80: -6028606550212858689
+      staminaFill_81: -6674754206209215089
+      staminaFill_82: 4852266555601710043
+      staminaFill_83: 5850081366234199213
+      staminaFill_84: 5657128758014681119
+      staminaFill_85: 8248518317384801985
+      staminaFill_86: -854165258105579191
+      staminaFill_87: 5943898036481583069
+      staminaFill_88: -7879151346491825910
+      staminaFill_89: 6366280791663972388
+      staminaFill_9: 1170027969041252976
+      staminaFill_90: -8066702128316812837
+      staminaFill_91: 5582265262062096001
+      staminaFill_92: 2864858653663479246
+      staminaFill_93: 2442286607848960069
+      staminaFill_94: 2385713736516717665
+      staminaFill_95: -4202081517866860547
+      staminaFill_96: 2477168110960559811
+      staminaFill_97: -4933744071809040353
+      staminaFill_98: -5259219904276114538
+      staminaFill_99: 752342024952544315
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
